@@ -496,6 +496,16 @@
   background: #eaf7ef;
 }
 
+.reminder-status.delivered {
+  color: #176787;
+  background: #e8f5fa;
+}
+
+.reminder-status.read {
+  color: #5943a1;
+  background: #f1ecff;
+}
+
 .reminder-status.failed {
   color: #c53030;
   background: #fff0f0;

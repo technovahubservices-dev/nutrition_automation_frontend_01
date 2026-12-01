@@ -20,6 +20,7 @@ function Patients() {
     phone: "",
     email: "",
     whatsappNumber: "",
+    whatsappOptIn: false,
     timezone: "Asia/Kolkata",
     active: true
   });
@@ -67,6 +68,7 @@ function Patients() {
       phone: "",
       email: "",
       whatsappNumber: "",
+      whatsappOptIn: false,
       timezone: "Asia/Kolkata",
       active: true
     });
@@ -88,6 +90,7 @@ function Patients() {
       email: patient.email || "",
       whatsappNumber:
         patient.whatsappNumber || "",
+      whatsappOptIn: patient.whatsappOptIn === true,
       timezone:
         patient.timezone || "Asia/Kolkata",
       active: patient.active !== false
@@ -111,6 +114,9 @@ function Patients() {
 
     setForm((previous) => ({
       ...previous,
+      ...(name === "whatsappNumber" && value !== previous.whatsappNumber
+        ? { whatsappOptIn: false }
+        : {}),
       [name]:
         type === "checkbox"
           ? checked
@@ -669,6 +675,19 @@ function Patients() {
                       USA — America/New_York
                     </option>
                   </select>
+                </div>
+
+                <div className="active-field full-width">
+                  <label className="toggle-label">
+                    <input
+                      type="checkbox"
+                      name="whatsappOptIn"
+                      checked={form.whatsappOptIn}
+                      onChange={handleChange}
+                    />
+                    <span className="toggle"></span>
+                    <span>Patient opted in to WhatsApp messages and reminders</span>
+                  </label>
                 </div>
 
                 <div className="active-field full-width">

@@ -147,7 +147,7 @@
 
 .reminder-stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 16px;
   margin-bottom: 22px;
 }
@@ -315,6 +315,16 @@
 .status-sent {
   background: #e9f7ef;
   color: #267449;
+}
+
+.status-delivered {
+  color: #176787;
+  background: #e8f5fa;
+}
+
+.status-read {
+  color: #5943a1;
+  background: #f1ecff;
 }
 
 .status-failed {

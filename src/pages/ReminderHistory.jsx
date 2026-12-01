@@ -1,6 +1,7 @@
 ﻿import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import { getReminderStatusLabel, reminderStatusLabels } from "../reminderStatus";
 import "./ReminderHistory.css";
 
 function ReminderHistory() {
@@ -82,18 +83,6 @@ function ReminderHistory() {
     );
   }, [reminders]);
 
-  const getStatusLabel = (status) => {
-    switch (status) {
-      case "sent":
-        return "Sent";
-      case "failed":
-        return "Failed";
-      case "pending":
-      default:
-        return "Pending";
-    }
-  };
-
   const formatDateTime = (value) => {
     if (!value) return "—";
 
@@ -108,18 +97,6 @@ function ReminderHistory() {
       timeStyle: "short"
     });
   };
-
-  const sentCount = reminders.filter(
-    (item) => item.status === "sent"
-  ).length;
-
-  const pendingCount = reminders.filter(
-    (item) => item.status === "pending"
-  ).length;
-
-  const failedCount = reminders.filter(
-    (item) => item.status === "failed"
-  ).length;
 
   return (
     <div className="reminder-history-page">
@@ -212,20 +189,12 @@ function ReminderHistory() {
             <strong>{reminders.length}</strong>
           </div>
 
-          <div className="reminder-stat-card">
-            <span>Sent</span>
-            <strong>{sentCount}</strong>
-          </div>
-
-          <div className="reminder-stat-card">
-            <span>Pending</span>
-            <strong>{pendingCount}</strong>
-          </div>
-
-          <div className="reminder-stat-card">
-            <span>Failed</span>
-            <strong>{failedCount}</strong>
-          </div>
+          {Object.entries(reminderStatusLabels).map(([status, label]) => (
+            <div className="reminder-stat-card" key={status}>
+              <span>{label}</span>
+              <strong>{reminders.filter((item) => item.status === status).length}</strong>
+            </div>
+          ))}
         </section>
 
         {loading ? (
@@ -323,7 +292,7 @@ function ReminderHistory() {
                         <span
                           className={`reminder-status status-${reminder.status}`}
                         >
-                          {getStatusLabel(reminder.status)}
+                          {getReminderStatusLabel(reminder.status)}
                         </span>
                       </td>
                     </tr>

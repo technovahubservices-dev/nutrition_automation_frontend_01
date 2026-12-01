@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import { getReminderStatusLabel, isSuccessfulReminder } from "../reminderStatus";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -179,7 +180,7 @@ function Dashboard() {
 
   const sentReminders = todayReminders.filter(
     (reminder) =>
-      reminder.status === "sent"
+      isSuccessfulReminder(reminder.status)
   ).length;
 
   const failedReminders = todayReminders.filter(
@@ -763,7 +764,7 @@ function Dashboard() {
                             <span
                               className={`reminder-status ${reminder.status}`}
                             >
-                              {reminder.status}
+                              {getReminderStatusLabel(reminder.status)}
                             </span>
 
                           </td>
