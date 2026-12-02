@@ -85,7 +85,9 @@ function NutritionPlans() {
   };
 
   const handleDelete = async (plan) => {
-    if (deletingId || !window.confirm(`Delete "${plan.fileName}"?`)) return;
+    if (deletingId || !window.confirm(
+      `Delete "${plan.fileName}"? Its active schedules will be disabled. Schedules and reminder history will be kept.`
+    )) return;
 
     setDeletingId(plan._id);
     setDeleteError("");

@@ -192,8 +192,6 @@ function PatientDetails() {
             : []
         );
       } catch (err) {
-        console.error("Failed to load patient details:", err);
-
         setError(
           err.response?.data?.message ||
           "Failed to load patient details"

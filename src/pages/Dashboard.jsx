@@ -77,12 +77,7 @@ function Dashboard() {
               reminders: patientReminders,
               plans: patientPlans
             };
-          } catch (err) {
-            console.error(
-              `Failed to load data for patient ${patient._id}`,
-              err
-            );
-
+          } catch {
             return {
               schedules: [],
               reminders: [],

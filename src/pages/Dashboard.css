@@ -153,6 +153,7 @@
 
 .dashboard-main {
   flex: 1;
+  min-width: 0;
   padding: 34px 40px 50px;
   max-width: 1500px;
   box-sizing: border-box;
@@ -579,7 +580,7 @@
   }
 
   .content-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

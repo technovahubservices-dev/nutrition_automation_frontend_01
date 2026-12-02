@@ -40,12 +40,7 @@ function ReminderHistory() {
               ...reminder,
               patient
             }));
-          } catch (err) {
-            console.error(
-              `Failed to load reminders for ${patient._id}`,
-              err
-            );
-
+          } catch {
             return [];
           }
         })
@@ -53,8 +48,6 @@ function ReminderHistory() {
 
       setReminders(results.flat());
     } catch (err) {
-      console.error("Failed to load reminder history:", err);
-
       if (err.response?.status === 401) {
         localStorage.removeItem("adminToken");
         localStorage.removeItem("admin");

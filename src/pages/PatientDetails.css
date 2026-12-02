@@ -93,6 +93,7 @@
 
 .details-card.schedule-card {
   grid-column: 1 / -1;
+  box-sizing: border-box;
 }
 
 .card-section-title {

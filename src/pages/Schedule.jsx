@@ -58,12 +58,7 @@ function Schedule() {
               ...schedule,
               patient
             }));
-          } catch (err) {
-            console.error(
-              `Failed to load schedules for ${patient._id}`,
-              err
-            );
-
+          } catch {
             return [];
           }
         })
