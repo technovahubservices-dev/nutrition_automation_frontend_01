@@ -219,6 +219,42 @@
   background: #f5f7f9;
 }
 
+.plan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.patient-unavailable {
+  color: #667085;
+  font-size: 12px;
+}
+
+.delete-plan-button {
+  border: 1px solid #fecdca;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-plan-button:hover:not(:disabled) {
+  background: #fef3f2;
+}
+
+.delete-plan-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.plans-delete-error {
+  margin-bottom: 16px;
+}
+
 .plans-state {
   min-height: 300px;
   background: #ffffff;

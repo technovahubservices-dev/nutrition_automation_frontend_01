@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import { deleteNutritionPlan, getPlanPatient } from "../api/nutritionPlans";
 import "./NutritionPlans.css";
 
 function NutritionPlans() {
@@ -9,6 +10,9 @@ function NutritionPlans() {
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
+  const latestLoad = useRef(0);
 
   const admin = JSON.parse(
     localStorage.getItem("admin") || "null"
@@ -19,11 +23,14 @@ function NutritionPlans() {
   }, []);
 
   const loadPlans = async () => {
+    const requestId = ++latestLoad.current;
     try {
       setLoading(true);
       setError("");
+      setDeleteError("");
 
       const response = await api.get("/nutrition-plans");
+      if (requestId !== latestLoad.current) return;
 
       const planList = Array.isArray(response.data)
         ? response.data
@@ -31,6 +38,7 @@ function NutritionPlans() {
 
       setPlans(planList);
     } catch (err) {
+      if (requestId !== latestLoad.current) return;
       if (err.response?.status === 401) {
         localStorage.removeItem("adminToken");
         localStorage.removeItem("admin");
@@ -43,7 +51,7 @@ function NutritionPlans() {
         "Failed to load nutrition plans"
       );
     } finally {
-      setLoading(false);
+      if (requestId === latestLoad.current) setLoading(false);
     }
   };
 
@@ -74,6 +82,24 @@ function NutritionPlans() {
     localStorage.removeItem("adminToken");
     localStorage.removeItem("admin");
     navigate("/login");
+  };
+
+  const handleDelete = async (plan) => {
+    if (deletingId || !window.confirm(`Delete "${plan.fileName}"?`)) return;
+
+    setDeletingId(plan._id);
+    setDeleteError("");
+    try {
+      await deleteNutritionPlan(api, plan._id, setPlans);
+    } catch (err) {
+      if (err.response?.status === 401) {
+        logout();
+        return;
+      }
+      setDeleteError(err.response?.data?.message || err.message || "Failed to delete nutrition plan");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   return (
@@ -162,11 +188,13 @@ function NutritionPlans() {
           <button
             className="refresh-button"
             onClick={loadPlans}
+            disabled={loading || Boolean(deletingId)}
           >
             ↻ Refresh
           </button>
         </div>
 
+        {deleteError && <div className="plans-error plans-delete-error" role="alert">{deleteError}</div>}
         {loading ? (
           <div className="plans-state">
             <div className="loading-spinner"></div>
@@ -219,83 +247,95 @@ function NutritionPlans() {
                 </thead>
 
                 <tbody>
-                  {plans.map((plan) => (
-                    <tr key={plan._id}>
-                      <td>
-                        <div className="patient-cell">
-                          <div className="patient-avatar">
-                            {(plan.customerId?.name || "P")
-                              .charAt(0)
-                              .toUpperCase()}
+                  {plans.map((plan) => {
+                    const patient = getPlanPatient(plan);
+                    return (
+                      <tr key={plan._id}>
+                        <td>
+                          <div className="patient-cell">
+                            <div className="patient-avatar">
+                              {(patient?.name || "P")
+                                .charAt(0)
+                                .toUpperCase()}
+                            </div>
+
+                            <div>
+                              <strong>
+                                {patient?.name ||
+                                  "Unknown Patient"}
+                              </strong>
+
+                              <span>
+                                {patient?.phone ||
+                                  "—"}
+                              </span>
+                            </div>
                           </div>
+                        </td>
 
-                          <div>
-                            <strong>
-                              {plan.customerId?.name ||
-                                "Unknown Patient"}
-                            </strong>
+                        <td>
+                          <div className="file-cell">
+                            <span className="file-icon">
+                              {plan.fileType === "pdf"
+                                ? "PDF"
+                                : "XLS"}
+                            </span>
 
-                            <span>
-                              {plan.customerId?.phone ||
-                                "—"}
+                            <span
+                              className="file-name"
+                              title={plan.fileName}
+                            >
+                              {plan.fileName}
                             </span>
                           </div>
-                        </div>
-                      </td>
+                        </td>
 
-                      <td>
-                        <div className="file-cell">
-                          <span className="file-icon">
-                            {plan.fileType === "pdf"
-                              ? "PDF"
-                              : "XLS"}
-                          </span>
+                        <td>
+                          {getFileLabel(plan.fileType)}
+                        </td>
 
+                        <td>
                           <span
-                            className="file-name"
-                            title={plan.fileName}
+                            className={`status-badge status-${plan.status}`}
                           >
-                            {plan.fileName}
+                            <span className="status-dot"></span>
+                            {getStatusLabel(
+                              plan.status
+                            )}
                           </span>
-                        </div>
-                      </td>
+                        </td>
 
-                      <td>
-                        {getFileLabel(plan.fileType)}
-                      </td>
-
-                      <td>
-                        <span
-                          className={`status-badge status-${plan.status}`}
-                        >
-                          <span className="status-dot"></span>
-                          {getStatusLabel(
-                            plan.status
+                        <td>
+                          {formatDate(
+                            plan.uploadedAt ||
+                              plan.createdAt
                           )}
-                        </span>
-                      </td>
+                        </td>
 
-                      <td>
-                        {formatDate(
-                          plan.uploadedAt ||
-                            plan.createdAt
-                        )}
-                      </td>
-
-                      <td>
-                        <button
-                          className="view-patient-button"
-                          onClick={() =>
-                            navigate(
-                              `/patients/${plan.customerId?._id || plan.customerId}`
-                            )
-                          }
-                        >
-                          View Patient
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                        <td>
+                          <div className="plan-actions">
+                            {patient ? (
+                              <button
+                                className="view-patient-button"
+                                onClick={() => navigate(`/patients/${patient._id}`)}
+                              >
+                                View Patient
+                              </button>
+                            ) : (
+                              <span className="patient-unavailable">Patient unavailable</span>
+                            )}
+                            <button
+                              className="delete-plan-button"
+                              disabled={Boolean(deletingId)}
+                              onClick={() => handleDelete(plan)}
+                            >
+                              {deletingId === plan._id ? "Deleting…" : "Delete"}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
