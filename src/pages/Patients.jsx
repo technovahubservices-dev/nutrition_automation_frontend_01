@@ -221,9 +221,6 @@ function Patients() {
         <div className="brand">
 
           <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-          <div className="brand-icon">
-            âœš
-          </div>
 
           <div>
             <h2>Holistic Healthnook</h2>
@@ -240,14 +237,14 @@ function Patients() {
               navigate("/dashboard")
             }
           >
-            <span>â–¦</span>
+            <span>▣</span>
             Dashboard
           </button>
 
           <button
             className="nav-item active"
           >
-            <span>â™™</span>
+            <span>♟</span>
             Patients
           </button>
 
@@ -255,17 +252,17 @@ function Patients() {
   className="nav-item"
   onClick={() => navigate("/nutrition-plans")}
 >
-  <span>â–¤</span>
+  <span>◆</span>
   Nutrition Plans
 </button>
 
           <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>â—·</span>
+            <span>◈</span>
             Schedule
           </button>
 
           <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>âœ“</span>
+            <span>✓</span>
             Reminder History
           </button>
 
@@ -297,7 +294,7 @@ function Patients() {
             className="logout-button"
             onClick={logout}
           >
-            â‡¥ Logout
+            ⇥ Logout
           </button>
 
         </div>
@@ -357,7 +354,7 @@ function Patients() {
 
             <div className="search-box">
 
-              <span>âŒ•</span>
+              <span>⌕</span>
 
               <input
                 type="text"
@@ -384,7 +381,7 @@ function Patients() {
             <div className="patients-empty">
 
               <div className="empty-patient-icon">
-                â™™
+                ♟
               </div>
 
               <h3>
@@ -578,7 +575,7 @@ function Patients() {
                 className="modal-close"
                 onClick={closeForm}
               >
-                Ã—
+                ×
               </button>
 
             </div>
@@ -657,23 +654,23 @@ function Patients() {
                     onChange={handleChange}
                   >
                     <option value="Asia/Kolkata">
-                      India â€” Asia/Kolkata
+                      India — Asia/Kolkata
                     </option>
 
                     <option value="Asia/Dubai">
-                      UAE â€” Asia/Dubai
+                      UAE — Asia/Dubai
                     </option>
 
                     <option value="Asia/Singapore">
-                      Singapore â€” Asia/Singapore
+                      Singapore — Asia/Singapore
                     </option>
 
                     <option value="Europe/London">
-                      UK â€” Europe/London
+                      UK — Europe/London
                     </option>
 
                     <option value="America/New_York">
-                      USA â€” America/New_York
+                      USA — America/New_York
                     </option>
                   </select>
                 </div>

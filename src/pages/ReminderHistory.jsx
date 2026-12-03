@@ -96,7 +96,6 @@ function ReminderHistory() {
       <aside className="reminder-sidebar">
         <div className="sidebar-brand">
           <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-          <div className="brand-icon">N</div>
 
           <div>
             <strong>Nutrition</strong>
@@ -109,7 +108,7 @@ function ReminderHistory() {
             className="nav-item"
             onClick={() => navigate("/dashboard")}
           >
-            <span>¦</span>
+            <span>▣</span>
             Dashboard
           </button>
 
@@ -117,7 +116,7 @@ function ReminderHistory() {
             className="nav-item"
             onClick={() => navigate("/patients")}
           >
-            <span>?</span>
+            <span>♟</span>
             Patients
           </button>
 
@@ -125,7 +124,7 @@ function ReminderHistory() {
             className="nav-item"
             onClick={() => navigate("/nutrition-plans")}
           >
-            <span>?</span>
+            <span>◆</span>
             Nutrition Plans
           </button>
 
@@ -133,12 +132,12 @@ function ReminderHistory() {
             className="nav-item"
             onClick={() => navigate("/schedule")}
           >
-            <span>?</span>
+            <span>◈</span>
             Schedule
           </button>
 
           <button className="nav-item active">
-            <span>?</span>
+            <span>✓</span>
             Reminder History
           </button>
         </nav>
@@ -152,7 +151,7 @@ function ReminderHistory() {
               navigate("/login");
             }}
           >
-            <span>?</span>
+            <span>⇥</span>
             Logout
           </button>
         </div>

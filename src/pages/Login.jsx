@@ -58,7 +58,6 @@ function Login() {
         <img className="login-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
 
         <div className="login-header">
-          <div className="login-icon">ðŸ©º</div>
 
           <h1>Holistic Healthnook</h1>
 
