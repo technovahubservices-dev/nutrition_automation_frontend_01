@@ -120,7 +120,7 @@ function Schedule() {
 
   const formatTime = (time) => {
     const match = String(time || "").match(/^(\d{1,2}):(\d{2})$/);
-    if (!match) return time || "—";
+    if (!match) return time || "â€”";
 
     const date = new Date();
     date.setHours(Number(match[1]), Number(match[2]), 0, 0);
@@ -275,7 +275,8 @@ function Schedule() {
     <div className="dashboard-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-icon">✚</div>
+          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
+          <div className="brand-icon">âœš</div>
 
           <div>
             <h2>Holistic Healthnook</h2>
@@ -288,7 +289,7 @@ function Schedule() {
             className="nav-item"
             onClick={() => navigate("/dashboard")}
           >
-            <span>▦</span>
+            <span>â–¦</span>
             Dashboard
           </button>
 
@@ -296,7 +297,7 @@ function Schedule() {
             className="nav-item"
             onClick={() => navigate("/patients")}
           >
-            <span>♙</span>
+            <span>â™™</span>
             Patients
           </button>
 
@@ -306,12 +307,12 @@ function Schedule() {
               navigate("/nutrition-plans")
             }
           >
-            <span>▤</span>
+            <span>â–¤</span>
             Nutrition Plans
           </button>
 
           <button className="nav-item active">
-            <span>◷</span>
+            <span>â—·</span>
             Schedule
           </button>
 
@@ -321,7 +322,7 @@ function Schedule() {
             }
             className="nav-item"
           >
-            <span>✓</span>
+            <span>âœ“</span>
             Reminder History
           </button>
         </nav>
@@ -349,7 +350,7 @@ function Schedule() {
             className="logout-button"
             onClick={logout}
           >
-            ⇥ Logout
+            â‡¥ Logout
           </button>
         </div>
       </aside>
@@ -369,7 +370,7 @@ function Schedule() {
             className="refresh-button"
             onClick={loadSchedules}
           >
-            ↻ Refresh
+            â†» Refresh
           </button>
         </div>
 
@@ -388,7 +389,7 @@ function Schedule() {
         ) : sortedSchedules.length === 0 ? (
           <div className="empty-schedule">
             <div className="empty-icon">
-              ◷
+              â—·
             </div>
 
             <h2>
@@ -460,7 +461,7 @@ function Schedule() {
 
                               <span>
                                 {schedule.patient?.phone ||
-                                  "—"}
+                                  "â€”"}
                               </span>
                             </div>
                           </div>
@@ -582,7 +583,7 @@ function Schedule() {
                   onClick={cancelEdit}
                   disabled={saving}
                 >
-                  ×
+                  Ã—
                 </button>
               </div>
 

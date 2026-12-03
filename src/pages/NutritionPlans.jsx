@@ -56,7 +56,7 @@ function NutritionPlans() {
   };
 
   const formatDate = (date) => {
-    if (!date) return "—";
+    if (!date) return "â€”";
 
     return new Date(date).toLocaleDateString("en-IN", {
       day: "2-digit",
@@ -68,7 +68,7 @@ function NutritionPlans() {
   const getFileLabel = (fileType) => {
     if (fileType === "excel") return "Excel";
     if (fileType === "pdf") return "PDF";
-    return fileType || "—";
+    return fileType || "â€”";
   };
 
   const getStatusLabel = (status) => {
@@ -108,7 +108,8 @@ function NutritionPlans() {
     <div className="dashboard-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-icon">✚</div>
+          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
+          <div className="brand-icon">âœš</div>
 
           <div>
             <h2>Holistic Healthnook</h2>
@@ -121,7 +122,7 @@ function NutritionPlans() {
             className="nav-item"
             onClick={() => navigate("/dashboard")}
           >
-            <span>▦</span>
+            <span>â–¦</span>
             Dashboard
           </button>
 
@@ -129,22 +130,22 @@ function NutritionPlans() {
             className="nav-item"
             onClick={() => navigate("/patients")}
           >
-            <span>♙</span>
+            <span>â™™</span>
             Patients
           </button>
 
           <button className="nav-item active">
-            <span>▤</span>
+            <span>â–¤</span>
             Nutrition Plans
           </button>
 
           <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>◷</span>
+            <span>â—·</span>
             Schedule
           </button>
 
           <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
+            <span>âœ“</span>
             Reminder History
           </button>
         </nav>
@@ -172,7 +173,7 @@ function NutritionPlans() {
             className="logout-button"
             onClick={logout}
           >
-            ⇥ Logout
+            â‡¥ Logout
           </button>
         </div>
       </aside>
@@ -192,7 +193,7 @@ function NutritionPlans() {
             onClick={loadPlans}
             disabled={loading || Boolean(deletingId)}
           >
-            ↻ Refresh
+            â†» Refresh
           </button>
         </div>
 
@@ -208,7 +209,7 @@ function NutritionPlans() {
           </div>
         ) : plans.length === 0 ? (
           <div className="empty-plans">
-            <div className="empty-icon">▤</div>
+            <div className="empty-icon">â–¤</div>
 
             <h2>No nutrition plans</h2>
 
@@ -269,7 +270,7 @@ function NutritionPlans() {
 
                               <span>
                                 {patient?.phone ||
-                                  "—"}
+                                  "â€”"}
                               </span>
                             </div>
                           </div>
@@ -331,7 +332,7 @@ function NutritionPlans() {
                               disabled={Boolean(deletingId)}
                               onClick={() => handleDelete(plan)}
                             >
-                              {deletingId === plan._id ? "Deleting…" : "Delete"}
+                              {deletingId === plan._id ? "Deletingâ€¦" : "Delete"}
                             </button>
                           </div>
                         </td>

@@ -274,8 +274,9 @@ function Dashboard() {
       <aside className="sidebar">
 
         <div className="brand">
+          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
           <div className="brand-icon">
-            ✚
+            âœš
           </div>
 
           <div>
@@ -289,7 +290,7 @@ function Dashboard() {
           <button
             className="nav-item active"
           >
-            <span>▦</span>
+            <span>â–¦</span>
             Dashboard
           </button>
 
@@ -299,7 +300,7 @@ function Dashboard() {
               navigate("/patients")
             }
           >
-            <span>♙</span>
+            <span>â™™</span>
             Patients
           </button>
 
@@ -307,19 +308,19 @@ function Dashboard() {
   className="nav-item"
   onClick={() => navigate("/nutrition-plans")}
 >
-  <span>▤</span>
+  <span>â–¤</span>
   Nutrition Plans
 </button>
 
           <button
             className="nav-item"
           >
-            <span>◷</span>
+            <span>â—·</span>
             Schedule
           </button>
 
           <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
+            <span>âœ“</span>
             Reminder History
           </button>
 
@@ -351,7 +352,7 @@ function Dashboard() {
             className="logout-button"
             onClick={logout}
           >
-            ⇥ Logout
+            â‡¥ Logout
           </button>
 
         </div>
@@ -412,7 +413,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon patients-icon">
-              ♙
+              â™™
             </div>
 
             <div>
@@ -434,7 +435,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon plans-icon">
-              ▤
+              â–¤
             </div>
 
             <div>
@@ -456,7 +457,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon reminder-icon">
-              ◷
+              â—·
             </div>
 
             <div>
@@ -478,7 +479,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon sent-icon">
-              ✓
+              âœ“
             </div>
 
             <div>
@@ -524,7 +525,7 @@ function Dashboard() {
             {sortedSchedules.length === 0 ? (
 
               <div className="empty-state">
-                <div>◷</div>
+                <div>â—·</div>
                 <p>
                   No schedules available.
                 </p>
@@ -606,7 +607,7 @@ function Dashboard() {
             {patients.length === 0 ? (
 
               <div className="empty-state">
-                <div>♙</div>
+                <div>â™™</div>
                 <p>
                   No patients found.
                 </p>
@@ -691,7 +692,7 @@ function Dashboard() {
           {reminders.length === 0 ? (
 
             <div className="empty-state">
-              <div>✓</div>
+              <div>âœ“</div>
               <p>
                 No reminder activity yet.
               </p>

@@ -200,3 +200,6 @@ input:focus, select:focus, textarea:focus {
   .dashboard-main, .patients-main, .nutrition-plans-main, .schedule-main { padding: 20px 14px 32px !important; }
   .stats-grid { grid-template-columns: 1fr !important; }
 }
+
+.brand-logo { width: 46px; height: 46px; object-fit: contain; border-radius: 10px; flex: 0 0 auto; }
+.login-logo { display: block; width: min(180px, 55vw); height: auto; max-height: 120px; object-fit: contain; margin: 0 auto 18px; border-radius: 14px; }

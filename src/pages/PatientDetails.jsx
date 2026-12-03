@@ -7,7 +7,8 @@ function Sidebar({ admin, navigate, logout }) {
   return (
     <aside className="sidebar">
       <div className="brand">
-        <div className="brand-icon">✚</div>
+        <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
+          <div className="brand-icon">âœš</div>
         <div>
           <h2>Holistic Healthnook</h2>
           <span>Automation</span>
@@ -19,7 +20,7 @@ function Sidebar({ admin, navigate, logout }) {
           className="nav-item"
           onClick={() => navigate("/dashboard")}
         >
-          <span>▦</span>
+          <span>â–¦</span>
           Dashboard
         </button>
 
@@ -27,7 +28,7 @@ function Sidebar({ admin, navigate, logout }) {
           className="nav-item active"
           onClick={() => navigate("/patients")}
         >
-          <span>♙</span>
+          <span>â™™</span>
           Patients
         </button>
 
@@ -35,17 +36,17 @@ function Sidebar({ admin, navigate, logout }) {
   className="nav-item"
   onClick={() => navigate("/nutrition-plans")}
 >
-  <span>▤</span>
+  <span>â–¤</span>
   Nutrition Plans
 </button>
 
         <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>◷</span>
+            <span>â—·</span>
             Schedule
           </button>
 
         <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
+            <span>âœ“</span>
             Reminder History
           </button>
       </nav>
@@ -63,7 +64,7 @@ function Sidebar({ admin, navigate, logout }) {
         </div>
 
         <button className="logout-button" onClick={logout}>
-          ⇥ Logout
+          â‡¥ Logout
         </button>
       </div>
     </aside>
@@ -236,7 +237,7 @@ function PatientDetails() {
             className="details-back-button"
             onClick={() => navigate("/patients")}
           >
-            ← Back to Patients
+            â† Back to Patients
           </button>
 
           <div className="error-state">
@@ -409,7 +410,7 @@ function PatientDetails() {
           className="details-back-button"
           onClick={() => navigate("/patients")}
         >
-          ← Back to Patients
+          â† Back to Patients
         </button>
 
         <div className="details-header">
@@ -501,7 +502,7 @@ function PatientDetails() {
               <div className="nutrition-plan-preview">
 
                 <div className="plan-icon">
-                  📋
+                  ðŸ“‹
                 </div>
 
                 <div className="plan-info">
@@ -534,7 +535,7 @@ function PatientDetails() {
               <div className="empty-state">
 
                 <div className="empty-icon">
-                  📋
+                  ðŸ“‹
                 </div>
 
                 <h3>No plan selected</h3>
@@ -614,7 +615,7 @@ function PatientDetails() {
                   >
 
                     <div className="schedule-time">
-                      <span>◷</span>
+                      <span>â—·</span>
                       <strong>{schedule.time}</strong>
                     </div>
 
@@ -684,7 +685,7 @@ function PatientDetails() {
               <div className="empty-state">
 
                 <div className="empty-icon">
-                  ◷
+                  â—·
                 </div>
 
                 <h3>No active schedule</h3>

@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import "./Login.css";
@@ -55,6 +55,7 @@ function Login() {
   return (
     <div className="login-page">
       <div className="login-card">
+        <img className="login-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
 
         <div className="login-header">
           <div className="login-icon">ðŸ©º</div>
