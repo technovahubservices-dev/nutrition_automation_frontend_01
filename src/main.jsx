@@ -1,35 +1,12 @@
-﻿import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+const { pathname, search, hash } = window.location;
 
-import "./index.css";
-import "./typography.css";
-import App from "./App.jsx";
-
-const getRouterBasename = () => {
-  const basePath = new URL(
-    import.meta.env.BASE_URL,
-    window.location.origin
-  ).pathname.replace(/\/+$/, "");
-
-  if (
-    !basePath ||
-    (
-      window.location.pathname !== basePath &&
-      !window.location.pathname.startsWith(`${basePath}/`)
-    )
-  ) {
-    return undefined;
-  }
-
-  return basePath;
-};
-
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <BrowserRouter basename={getRouterBasename()}>
-      <App />
-    </BrowserRouter>
-  </StrictMode>
-);
-
+// Each entry loads its own global styles. Links between areas load a new document.
+if (pathname === "/") {
+  import("./landing/main.jsx");
+} else if (/^\/automation(?:\/|$)/i.test(pathname)) {
+  import("./automation.jsx");
+} else {
+  // Preserve bookmarks from before automation moved under /automation.
+  const legacyPath = /^\/login\/?$/i.test(pathname) ? "" : pathname;
+  window.location.replace(`/automation${legacyPath}${search}${hash}`);
+}

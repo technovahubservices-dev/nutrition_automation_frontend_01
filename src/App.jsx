@@ -1,4 +1,4 @@
-﻿import { Navigate, Route, Routes } from "react-router-dom";
+﻿import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -14,20 +14,23 @@ function ProtectedRoute({ children }) {
   const token = localStorage.getItem("adminToken");
 
   if (!token) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return children;
+}
+
+function LoginRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/", search, hash }} replace />;
 }
 
 function App() {
   return (
     <Routes>
 
-      <Route
-        path="/login"
-        element={<Login />}
-      />
+      <Route path="/" element={<Login />} />
+      <Route path="/login" element={<LoginRedirect />} />
 
       <Route
         path="/dashboard"
@@ -99,16 +102,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-      <Route
-        path="/"
-        element={
-          <Navigate
-            to="/dashboard"
-            replace
-          />
-        }
-      />
-
       <Route
         path="*"
         element={
