@@ -4,7 +4,7 @@
 .search-box input { padding-inline-start: 39px; }
 .patients-table { min-width: 720px; }
 .view-button { color: var(--green-dark); }
-.patient-modal { padding: clamp(14px, 4vw, 26px); }
+.patient-modal { max-height: min(88vh, 900px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(14px, 4vw, 26px); }
 .patient-modal .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin: 18px 0; }
 .patient-modal .field { display: grid; gap: 6px; }
 .patient-modal .full-width { grid-column: 1 / -1; }

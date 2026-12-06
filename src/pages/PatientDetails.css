@@ -5,6 +5,12 @@
 .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .details-card { padding: clamp(15px, 2vw, 24px); }
 .details-card.schedule-card { grid-column: 1 / -1; }
+.details-card.health-assessment-card { grid-column: 1 / -1; }
+.health-assessment-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.health-assessment-heading h2 { margin: 0; }
+.health-assessment-modal { width: min(920px, 88vw); max-height: min(88vh, 900px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(14px, 4vw, 26px); }
+.health-assessment-modal .modal-header { position: sticky; top: -1px; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 8px; background: var(--surface); }
+.health-assessment-modal .modal-actions { position: sticky; bottom: -1px; padding-block: 12px; background: var(--surface); }
 .card-section-title { color: var(--green-dark); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em; margin-bottom: 5px; }
 .patient-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 12px; }
 .info-item { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-block: 10px; overflow-wrap: anywhere; }
@@ -43,7 +49,7 @@
 .time-picker-row select { padding-inline: 5px; }
 .schedule-edit-check { display: flex; gap: 8px; align-items: center; }
 @media (max-width: 1040px) { .patient-details-main .schedule-row { grid-template-columns: minmax(95px, auto) minmax(0, 1fr); } .patient-details-main .schedule-actions { grid-column: 1 / -1; } }
-@media (max-width: 670px) { .details-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 670px) { .details-grid { grid-template-columns: minmax(0, 1fr); } .health-assessment-heading { align-items: flex-start; flex-direction: column; } .health-assessment-modal { width: auto; } }
 @media (max-width: 500px) {
   .schedule-edit-panel { grid-template-columns: minmax(0, 1fr); }
   .patient-details-main .schedule-row { grid-template-columns: minmax(0, 1fr); }

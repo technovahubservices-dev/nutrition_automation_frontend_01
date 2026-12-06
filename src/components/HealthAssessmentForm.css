@@ -1,0 +1,39 @@
+.health-assessment-form { display: grid; gap: 12px; margin-block: 20px; }
+.health-assessment-intro { display: flex; justify-content: space-between; align-items: end; gap: 14px; }
+.health-assessment-intro h3 { margin: 3px 0 0; font-size: 1.125rem; }
+.health-assessment-intro > p { max-width: 390px; margin: 0; color: var(--muted-ink); font-size: .875rem; }
+.health-assessment-eyebrow { color: var(--green-dark); font-size: .7rem; font-weight: 750; letter-spacing: .08em; }
+.health-assessment-section { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+.health-assessment-section > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 12px 15px; color: var(--ink); font-weight: 700; cursor: pointer; list-style: none; }
+.health-assessment-section > summary::-webkit-details-marker { display: none; }
+.health-assessment-section > summary span { color: var(--green-dark); font-size: 1.25rem; }
+.health-assessment-section[open] > summary { border-bottom: 1px solid var(--line); }
+.health-assessment-section[open] > summary span { transform: rotate(45deg); }
+.health-assessment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 16px; padding: 15px; }
+.health-assessment-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.health-assessment-field > label,
+.health-assessment-field-label,
+.health-assessment-choice legend { color: var(--ink); font-size: .82rem; font-weight: 600; line-height: 1.4; }
+.health-assessment-field input:not([type="radio"]),
+.health-assessment-field select,
+.health-assessment-field textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); font: inherit; }
+.health-assessment-field textarea { min-height: 84px; resize: vertical; }
+.health-assessment-field :is(input, select, textarea):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.health-assessment-choice { display: flex; flex-wrap: wrap; gap: 12px 20px; min-height: 42px; margin: 0; padding: 0; border: 0; }
+.health-assessment-choice legend { margin-bottom: 8px; }
+.health-assessment-choice label { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; cursor: pointer; }
+.health-assessment-choice input { accent-color: var(--green); }
+.health-assessment-patient-name { align-content: center; min-height: 68px; padding: 11px; border-radius: 9px; background: var(--canvas); }
+.health-assessment-patient-name strong { overflow-wrap: anywhere; }
+.health-assessment-display { display: grid; gap: 16px; }
+.health-assessment-display .health-assessment-section { padding-bottom: 12px; }
+.health-assessment-display .health-assessment-grid { padding: 10px 15px 2px; }
+.health-assessment-answer { display: grid; align-content: start; gap: 5px; min-width: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.health-assessment-answer > span { color: var(--muted-ink); font-size: .78rem; }
+.health-assessment-answer > strong { overflow-wrap: anywhere; white-space: pre-wrap; font-weight: 550; }
+.health-assessment-empty { color: var(--muted-ink); font-size: .9rem; }
+@media (max-width: 620px) {
+  .health-assessment-intro { display: grid; }
+  .health-assessment-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .health-assessment-patient-name { min-height: 58px; }
+}

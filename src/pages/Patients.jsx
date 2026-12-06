@@ -4,6 +4,8 @@ import api from "../api/api";
 import Modal from "../components/Modal";
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import AppIcon from "../components/AppIcon";
+import HealthAssessmentForm from "../components/HealthAssessmentForm";
+import { createHealthAssessment, hasHealthAssessmentAnswers, serializeHealthAssessment, updateHealthAssessmentAnswer } from "../forms/healthAssessment";
 import "./Patients.css";
 
 function Patients() {
@@ -19,6 +21,7 @@ function Patients() {
   const [showForm, setShowForm] = useState(false);
   const [savingPatient, setSavingPatient] = useState(false);
   const [editingPatient, setEditingPatient] = useState(null);
+  const [healthAssessment, setHealthAssessment] = useState(() => createHealthAssessment());
 
   const [form, setForm] = useState({
     name: "",
@@ -67,6 +70,7 @@ function Patients() {
       timezone: "Asia/Kolkata",
       active: true
     });
+    setHealthAssessment(createHealthAssessment());
 
     setEditingPatient(null);
   };
@@ -92,6 +96,7 @@ function Patients() {
         patient.timezone || "Asia/Kolkata",
       active: patient.active !== false
     });
+    setHealthAssessment(createHealthAssessment(patient.healthAssessment));
 
     setShowForm(true);
   };
@@ -135,16 +140,20 @@ function Patients() {
     try {
       setSavingPatient(true);
       setError("");
+      const payload = { ...form };
 
       if (editingPatient) {
         await api.put(
           `/customers/${editingPatient._id}`,
-          form
+          payload
         );
       } else {
+        if (hasHealthAssessmentAnswers(healthAssessment)) {
+          payload.healthAssessment = serializeHealthAssessment(healthAssessment);
+        }
         await api.post(
           "/customers",
-          form
+          payload
         );
       }
 
@@ -613,6 +622,14 @@ function Patients() {
                 </div>
 
               </div>
+
+              {!editingPatient && (
+                <HealthAssessmentForm
+                  patientName={form.name}
+                  value={healthAssessment}
+                  onChange={(name, value) => setHealthAssessment((previous) => updateHealthAssessmentAnswer(previous, name, value))}
+                />
+              )}
 
               <div className="modal-actions">
 

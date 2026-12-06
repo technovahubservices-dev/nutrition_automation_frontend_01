@@ -1,7 +1,10 @@
 import {  useEffect, useState , Fragment } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
+import Modal from "../components/Modal";
 import AppIcon from "../components/AppIcon";
+import HealthAssessmentForm from "../components/HealthAssessmentForm";
+import { assessmentSections, createHealthAssessment, serializeHealthAssessment, updateHealthAssessmentAnswer } from "../forms/healthAssessment";
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./PatientDetails.css";
 
@@ -59,6 +62,10 @@ function PatientDetails() {
   const navigate = useNavigate();
 
   const [patient, setPatient] = useState(null);
+  const [showAssessmentEditor, setShowAssessmentEditor] = useState(false);
+  const [assessmentDraft, setAssessmentDraft] = useState({});
+  const [assessmentError, setAssessmentError] = useState("");
+  const [savingAssessment, setSavingAssessment] = useState(false);
   const [plans, setPlans] = useState([]);
   const [schedules, setSchedules] = useState([]);
 
@@ -162,6 +169,31 @@ function PatientDetails() {
   const processedPlans = plans.filter(
     (plan) => plan.status === "processed"
   );
+  const healthAssessment = patient.healthAssessment || {};
+  const openAssessmentEditor = () => {
+    setAssessmentDraft(createHealthAssessment(healthAssessment));
+    setAssessmentError("");
+    setShowAssessmentEditor(true);
+  };
+  const saveAssessment = async (event) => {
+    event.preventDefault();
+    if (savingAssessment) return;
+    try {
+      setSavingAssessment(true);
+      setAssessmentError("");
+      const response = await api.put(`/customers/${patientId}`, {
+        healthAssessment: serializeHealthAssessment(assessmentDraft),
+      });
+      const updatedPatient = response.data.customer || response.data;
+      setPatient((previous) => ({ ...previous, ...updatedPatient }));
+      setShowAssessmentEditor(false);
+      setNotice({ message: "Health assessment saved." });
+    } catch (err) {
+      setAssessmentError(err.response?.data?.message || "Failed to save health assessment");
+    } finally {
+      setSavingAssessment(false);
+    }
+  };
   const beginScheduleEdit = (schedule) => {
     setEditingScheduleId(schedule._id);
     setScheduleEditError("");
@@ -396,6 +428,45 @@ function PatientDetails() {
             </div>
           </section>
 
+          <section className="details-card health-assessment-card">
+            <div className="health-assessment-heading">
+              <div>
+                <div className="card-section-title"><span>HEALTH ASSESSMENT</span></div>
+                <h2>Health Assessment</h2>
+              </div>
+              <button className="primary-button" type="button" onClick={openAssessmentEditor}>Edit Questionnaire</button>
+            </div>
+
+            {Object.values(healthAssessment).every((value) => value == null || value === "") ? (
+              <p className="health-assessment-empty">No health assessment answers have been saved.</p>
+            ) : (
+              <div className="health-assessment-display">
+                {assessmentSections.map((section, index) => {
+                  const answers = createHealthAssessment(healthAssessment);
+                  const visibleFields = section.fields.filter((field) => !field.when || field.when(answers));
+                  const filledFields = visibleFields.filter(({ name }) => healthAssessment[name] != null && healthAssessment[name] !== "");
+                  return (
+                    <details className="health-assessment-section" key={section.title} open={index === 0}>
+                      <summary>{section.title}<span aria-hidden="true">+</span></summary>
+                      <div className="health-assessment-grid">
+                        {index === 0 && (
+                          <div className="health-assessment-answer"><span>Name</span><strong>{patient.name}</strong></div>
+                        )}
+                        {filledFields.map((field) => {
+                          let answer = healthAssessment[field.name];
+                          if (typeof answer === "boolean") answer = answer ? "Yes" : "No";
+                          if (field.type === "date" && answer) answer = new Date(answer).toLocaleDateString(undefined, { timeZone: "UTC" });
+                          return <div className="health-assessment-answer" key={field.name}><span>{field.label}</span><strong>{String(answer)}</strong></div>;
+                        })}
+                        {!filledFields.length && index !== 0 && <p className="health-assessment-empty">No answers provided.</p>}
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+
           {/* NUTRITION PLAN */}
           <section className="details-card">
             <div className="card-section-title">
@@ -607,6 +678,29 @@ function PatientDetails() {
           </section>
 
         </div>
+
+        {showAssessmentEditor && (
+          <Modal labelId="health-assessment-dialog-title" onClose={() => !savingAssessment && setShowAssessmentEditor(false)}>
+            <div className="patient-modal health-assessment-modal">
+              <div className="modal-header">
+                <h2 id="health-assessment-dialog-title">Edit Health Assessment</h2>
+                <button className="modal-close" type="button" aria-label="Close questionnaire" onClick={() => setShowAssessmentEditor(false)} disabled={savingAssessment}><AppIcon name="close" /></button>
+              </div>
+              {assessmentError && <div className="error-state" role="alert">{assessmentError}</div>}
+              <form onSubmit={saveAssessment} aria-busy={savingAssessment}>
+                <HealthAssessmentForm
+                  patientName={patient.name}
+                  value={assessmentDraft}
+                  onChange={(name, value) => setAssessmentDraft((previous) => updateHealthAssessmentAnswer(previous, name, value))}
+                />
+                <div className="modal-actions">
+                  <button type="button" className="cancel-button" onClick={() => setShowAssessmentEditor(false)} disabled={savingAssessment}>Cancel</button>
+                  <button type="submit" className="save-patient-button" disabled={savingAssessment}>{savingAssessment ? "Saving..." : "Save Questionnaire"}</button>
+                </div>
+              </form>
+            </div>
+          </Modal>
+        )}
       </main>
   );
 }
