@@ -1,74 +1,9 @@
 import {  useEffect, useState , Fragment } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
+import AppIcon from "../components/AppIcon";
+import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./PatientDetails.css";
-
-function Sidebar({ admin, navigate, logout }) {
-  return (
-    <aside className="sidebar">
-      <div className="brand">
-        <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-        <div>
-          <h2>Holistic Healthnook</h2>
-          <span>Automation</span>
-        </div>
-      </div>
-
-      <nav className="sidebar-nav">
-        <button
-          className="nav-item"
-          onClick={() => navigate("/dashboard")}
-        >
-          <span>▣</span>
-          Dashboard
-        </button>
-
-        <button
-          className="nav-item active"
-          onClick={() => navigate("/patients")}
-        >
-          <span>♟</span>
-          Patients
-        </button>
-
-        <button
-  className="nav-item"
-  onClick={() => navigate("/nutrition-plans")}
->
-  <span>◆</span>
-  Nutrition Plans
-</button>
-
-        <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>◈</span>
-            Schedule
-          </button>
-
-        <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
-            Reminder History
-          </button>
-      </nav>
-
-      <div className="sidebar-bottom">
-        <div className="admin-mini">
-          <div className="admin-avatar">
-            {(admin?.name || "A").charAt(0).toUpperCase()}
-          </div>
-
-          <div>
-            <strong>{admin?.name || "Admin"}</strong>
-            <span>{admin?.email || ""}</span>
-          </div>
-        </div>
-
-        <button className="logout-button" onClick={logout}>
-          ⇥ Logout
-        </button>
-      </div>
-    </aside>
-  );
-}
 
 function TimePicker({ value, onChange }) {
   const parseTime = (rawValue) => {
@@ -119,6 +54,7 @@ function TimePicker({ value, onChange }) {
   );
 }
 function PatientDetails() {
+  const { confirmDelete, setNotice } = useAutomationFeedback();
   const { patientId } = useParams();
   const navigate = useNavigate();
 
@@ -143,16 +79,6 @@ function PatientDetails() {
   });
   const [scheduleCreateError, setScheduleCreateError] = useState("");
   const [scheduleCreateSaving, setScheduleCreateSaving] = useState(false);
-
-  const admin = JSON.parse(
-    localStorage.getItem("admin") || "null"
-  );
-
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-    navigate("/login");
-  };
 
   useEffect(() => {
     const loadPatientDetails = async () => {
@@ -206,30 +132,17 @@ function PatientDetails() {
 
   if (loading) {
     return (
-      <div className="dashboard-shell">
-        <Sidebar
-          admin={admin}
-          navigate={navigate}
-          logout={logout}
-        />
 
         <main className="patient-details-main">
-          <div className="loading-state">
+          <div className="loading-state" role="status">
             Loading patient details...
           </div>
         </main>
-      </div>
     );
   }
 
   if (error || !patient) {
     return (
-      <div className="dashboard-shell">
-        <Sidebar
-          admin={admin}
-          navigate={navigate}
-          logout={logout}
-        />
 
         <main className="patient-details-main">
           <button
@@ -239,11 +152,10 @@ function PatientDetails() {
             ← Back to Patients
           </button>
 
-          <div className="error-state">
+          <div className="error-state" role="alert">
             {error || "Patient not found"}
           </div>
         </main>
-      </div>
     );
   }
 
@@ -303,6 +215,7 @@ function PatientDetails() {
       const response = await api.get(`/schedules/customer/${patientId}`);
       setSchedules(response.data);
       setShowCreateSchedule(false);
+      setNotice({ message: "Schedule added." });
     } catch (err) {
       setScheduleCreateError(
         err.response?.data?.message || err.response?.data?.error || "Could not create schedule."
@@ -330,6 +243,7 @@ function PatientDetails() {
       ));
       setEditingScheduleId(null);
       setScheduleEditForm({});
+      setNotice({ message: "Schedule changes saved." });
     } catch (err) {
       setScheduleEditError(err.response?.data?.message || "Could not update this schedule.");
     } finally {
@@ -338,7 +252,8 @@ function PatientDetails() {
   };
 
   const handleScheduleDelete = async (schedule) => {
-    const confirmed = window.confirm(
+    const confirmed = await confirmDelete(
+      "Delete reminder schedule",
       `Delete "${schedule.activity || "this reminder"}" at ${schedule.time || "the scheduled time"}?`
     );
 
@@ -354,12 +269,14 @@ function PatientDetails() {
         setScheduleEditForm({});
         setScheduleEditError("");
       }
+      setNotice({ message: "Schedule deleted." });
     } catch (err) {
-      window.alert(
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        "Could not delete this reminder schedule."
-      );
+      setNotice({
+        type: "error",
+        message: err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Could not delete this reminder schedule."
+      });
     }
   };
   const activeSchedules = schedules
@@ -396,12 +313,6 @@ function PatientDetails() {
       : null;
 
   return (
-    <div className="dashboard-shell">
-      <Sidebar
-        admin={admin}
-        navigate={navigate}
-        logout={logout}
-      />
 
       <main className="patient-details-main">
 
@@ -409,7 +320,7 @@ function PatientDetails() {
           className="details-back-button"
           onClick={() => navigate("/patients")}
         >
-          ← Back to Patients
+          <AppIcon name="back" /> Back to Patients
         </button>
 
         <div className="details-header">
@@ -419,21 +330,17 @@ function PatientDetails() {
             </div>
 
             <div>
-              <span className="section-label">
-                PATIENT DETAILS
-              </span>
-
               <h1>{patient.name}</h1>
 
-              <span className="status-badge active">
-                Active
+              <span className={patient.active ? "status-badge active" : "status-badge"}>
+                {patient.active ? "Active" : "Inactive"}
               </span>
             </div>
           </div>
         </div>
 
         {error && (
-          <div className="error-state">
+          <div className="error-state" role="alert">
             {error}
           </div>
         )}
@@ -501,7 +408,7 @@ function PatientDetails() {
               <div className="nutrition-plan-preview">
 
                 <div className="plan-icon">
-                  ▤
+                  <AppIcon name="plans" />
                 </div>
 
                 <div className="plan-info">
@@ -534,7 +441,7 @@ function PatientDetails() {
               <div className="empty-state">
 
                 <div className="empty-icon">
-                  ▤
+                  <AppIcon name="plans" />
                 </div>
 
                 <h3>No plan selected</h3>
@@ -577,7 +484,7 @@ function PatientDetails() {
             {showCreateSchedule && (
               <div className="schedule-edit-panel schedule-create-panel">
                 <h3>Add reminder schedule</h3>
-                {scheduleCreateError && <p className="schedule-edit-error">{scheduleCreateError}</p>}
+                {scheduleCreateError && <p className="schedule-edit-error" role="alert">{scheduleCreateError}</p>}
                 <label>Time
                   <TimePicker value={scheduleCreateForm.time} onChange={(time) => setScheduleCreateForm((f) => ({ ...f, time }))} />
                 </label>
@@ -614,7 +521,7 @@ function PatientDetails() {
                   >
 
                     <div className="schedule-time">
-                      <span>◈</span>
+                      <AppIcon name="clock" />
                       <strong>{schedule.time}</strong>
                     </div>
 
@@ -651,7 +558,7 @@ function PatientDetails() {
                   </div>                    {editingScheduleId === schedule._id && (
                       <div className="schedule-edit-panel">
                         <h3>Edit reminder schedule</h3>
-                        {scheduleEditError && <p className="schedule-edit-error">{scheduleEditError}</p>}
+                        {scheduleEditError && <p className="schedule-edit-error" role="alert">{scheduleEditError}</p>}
                         <label>Time
                           <TimePicker value={scheduleEditForm.time || "09:00 AM"} onChange={(time) => setScheduleEditForm((f) => ({ ...f, time }))} />
                         </label>
@@ -684,7 +591,7 @@ function PatientDetails() {
               <div className="empty-state">
 
                 <div className="empty-icon">
-                  ◈
+                  <AppIcon name="schedule" />
                 </div>
 
                 <h3>No active schedule</h3>
@@ -701,7 +608,6 @@ function PatientDetails() {
 
         </div>
       </main>
-    </div>
   );
 }
 

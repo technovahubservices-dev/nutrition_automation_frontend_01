@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import Modal from "../components/Modal";
+import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
+import AppIcon from "../components/AppIcon";
 import "./Patients.css";
 
 function Patients() {
+  const { confirmDelete, setNotice } = useAutomationFeedback();
   const navigate = useNavigate();
 
   const [patients, setPatients] = useState([]);
@@ -13,6 +17,7 @@ function Patients() {
   const [error, setError] = useState("");
 
   const [showForm, setShowForm] = useState(false);
+  const [savingPatient, setSavingPatient] = useState(false);
   const [editingPatient, setEditingPatient] = useState(null);
 
   const [form, setForm] = useState({
@@ -24,10 +29,6 @@ function Patients() {
     timezone: "Asia/Kolkata",
     active: true
   });
-
-  const admin = JSON.parse(
-    localStorage.getItem("admin") || "null"
-  );
 
   useEffect(() => {
     loadPatients();
@@ -56,12 +57,6 @@ function Patients() {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-    navigate("/login");
-  };
-
   const resetForm = () => {
     setForm({
       name: "",
@@ -78,10 +73,12 @@ function Patients() {
 
   const openAddForm = () => {
     resetForm();
+    setError("");
     setShowForm(true);
   };
 
   const openEditForm = (patient) => {
+    setError("");
     setEditingPatient(patient);
 
     setForm({
@@ -100,6 +97,7 @@ function Patients() {
   };
 
   const closeForm = () => {
+    setError("");
     setShowForm(false);
     resetForm();
   };
@@ -124,10 +122,18 @@ function Patients() {
     }));
   };
 
+  const logout = () => {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
+    navigate("/login");
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (savingPatient) return;
 
     try {
+      setSavingPatient(true);
       setError("");
 
       if (editingPatient) {
@@ -143,6 +149,7 @@ function Patients() {
       }
 
       closeForm();
+      setNotice({ message: editingPatient ? "Patient changes saved." : "Patient added." });
       await loadPatients();
     } catch (err) {
       if (err.response?.status === 401) {
@@ -154,13 +161,13 @@ function Patients() {
         err.response?.data?.message ||
         "Failed to save patient"
       );
+    } finally {
+      setSavingPatient(false);
     }
   };
 
   const handleDelete = async (patient) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete ${patient.name}?`
-    );
+    const confirmed = await confirmDelete("Delete patient", `Delete ${patient.name}?`);
 
     if (!confirmed) {
       return;
@@ -173,6 +180,7 @@ function Patients() {
         `/customers/${patient._id}`
       );
 
+      setNotice({ message: "Patient deleted." });
       await loadPatients();
     } catch (err) {
       if (err.response?.status === 401) {
@@ -214,102 +222,12 @@ function Patients() {
   );
 
   return (
-    <div className="dashboard-shell">
-
-      <aside className="sidebar">
-
-        <div className="brand">
-
-          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-          <div>
-            <h2>Holistic Healthnook</h2>
-            <span>Automation</span>
-          </div>
-
-        </div>
-
-        <nav className="sidebar-nav">
-
-          <button
-            className="nav-item"
-            onClick={() =>
-              navigate("/dashboard")
-            }
-          >
-            <span>▣</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item active"
-          >
-            <span>♟</span>
-            Patients
-          </button>
-
-          <button
-  className="nav-item"
-  onClick={() => navigate("/nutrition-plans")}
->
-  <span>◆</span>
-  Nutrition Plans
-</button>
-
-          <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>◈</span>
-            Schedule
-          </button>
-
-          <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
-            Reminder History
-          </button>
-
-        </nav>
-
-        <div className="sidebar-bottom">
-
-          <div className="admin-mini">
-
-            <div className="admin-avatar">
-              {(admin?.name || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div>
-              <strong>
-                {admin?.name || "Admin"}
-              </strong>
-
-              <span>
-                {admin?.email || ""}
-              </span>
-            </div>
-
-          </div>
-
-          <button
-            className="logout-button"
-            onClick={logout}
-          >
-            ⇥ Logout
-          </button>
-
-        </div>
-
-      </aside>
-
+    <>
       <main className="patients-main">
 
         <header className="page-header">
 
           <div>
-
-            <p className="page-eyebrow">
-              PATIENT MANAGEMENT
-            </p>
 
             <h1>Patients</h1>
 
@@ -329,8 +247,8 @@ function Patients() {
 
         </header>
 
-        {error && (
-          <div className="patients-error">
+        {error && !showForm && (
+          <div className="patients-error" role="alert">
             {error}
           </div>
         )}
@@ -353,12 +271,12 @@ function Patients() {
             </div>
 
             <div className="search-box">
-
-              <span>⌕</span>
+                <AppIcon name="search" />
 
               <input
                 type="text"
                 placeholder="Search patients..."
+                aria-label="Search patients"
                 value={search}
                 onChange={(event) =>
                   setSearch(event.target.value)
@@ -371,7 +289,7 @@ function Patients() {
 
           {loading ? (
 
-            <div className="patients-loading">
+            <div className="patients-loading" role="status">
               <div className="patients-spinner"></div>
               <p>Loading patients...</p>
             </div>
@@ -380,9 +298,7 @@ function Patients() {
 
             <div className="patients-empty">
 
-              <div className="empty-patient-icon">
-                ♟
-              </div>
+              <div className="empty-patient-icon"><AppIcon name="patients" /></div>
 
               <h3>
                 No patients found
@@ -407,7 +323,7 @@ function Patients() {
 
           ) : (
 
-            <div className="patients-table-wrapper">
+            <div className="patients-table-wrapper" tabIndex={0} role="region" aria-label="Patients table">
 
               <table className="patients-table">
 
@@ -543,28 +459,14 @@ function Patients() {
 
       {showForm && (
 
-        <div
-          className="modal-overlay"
-          onMouseDown={(event) => {
-            if (
-              event.target ===
-              event.currentTarget
-            ) {
-              closeForm();
-            }
-          }}
-        >
+        <Modal labelId="patient-dialog-title" onClose={() => !savingPatient && closeForm()}>
 
           <div className="patient-modal">
 
             <div className="modal-header">
 
               <div>
-                <p className="modal-eyebrow">
-                  PATIENT
-                </p>
-
-                <h2>
+                <h2 id="patient-dialog-title">
                   {editingPatient
                     ? "Edit Patient"
                     : "Add Patient"}
@@ -573,9 +475,12 @@ function Patients() {
 
               <button
                 className="modal-close"
+                type="button"
+                aria-label="Close patient form"
                 onClick={closeForm}
+                disabled={savingPatient}
               >
-                ×
+                <AppIcon name="close" />
               </button>
 
             </div>
@@ -583,16 +488,18 @@ function Patients() {
             <form
               className="patient-form"
               onSubmit={handleSubmit}
+              aria-busy={savingPatient}
             >
+              {error && <div className="patients-error" role="alert">{error}</div>}
 
               <div className="form-grid">
 
                 <div className="field">
-                  <label>
-                    Patient Name *
-                  </label>
+                  <label htmlFor="patient-name">Patient Name *</label>
 
                   <input
+                    id="patient-name"
+                    data-initial-focus
                     name="name"
                     value={form.name}
                     onChange={handleChange}
@@ -602,11 +509,10 @@ function Patients() {
                 </div>
 
                 <div className="field">
-                  <label>
-                    Phone *
-                  </label>
+                  <label htmlFor="patient-phone">Phone *</label>
 
                   <input
+                    id="patient-phone"
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
@@ -616,12 +522,11 @@ function Patients() {
                 </div>
 
                 <div className="field">
-                  <label>
-                    Email
-                  </label>
+                  <label htmlFor="patient-email">Email</label>
 
                   <input
                     type="email"
+                    id="patient-email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
@@ -630,11 +535,10 @@ function Patients() {
                 </div>
 
                 <div className="field">
-                  <label>
-                    WhatsApp Number *
-                  </label>
+                  <label htmlFor="patient-whatsappNumber">WhatsApp Number *</label>
 
                   <input
+                    id="patient-whatsappNumber"
                     name="whatsappNumber"
                     value={form.whatsappNumber}
                     onChange={handleChange}
@@ -644,11 +548,10 @@ function Patients() {
                 </div>
 
                 <div className="field full-width">
-                  <label>
-                    Timezone
-                  </label>
+                  <label htmlFor="patient-timezone">Timezone</label>
 
                   <select
+                    id="patient-timezone"
                     name="timezone"
                     value={form.timezone}
                     onChange={handleChange}
@@ -717,6 +620,7 @@ function Patients() {
                   type="button"
                   className="cancel-button"
                   onClick={closeForm}
+                  disabled={savingPatient}
                 >
                   Cancel
                 </button>
@@ -724,8 +628,9 @@ function Patients() {
                 <button
                   type="submit"
                   className="save-patient-button"
+                  disabled={savingPatient}
                 >
-                  {editingPatient
+                  {savingPatient ? "Saving..." : editingPatient
                     ? "Save Changes"
                     : "Create Patient"}
                 </button>
@@ -736,11 +641,11 @@ function Patients() {
 
           </div>
 
-        </div>
+        </Modal>
 
       )}
 
-    </div>
+    </>
   );
 }
 

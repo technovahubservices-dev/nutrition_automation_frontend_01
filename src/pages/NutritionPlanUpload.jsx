@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
+import AppIcon from "../components/AppIcon";
 import "./NutritionPlanUpload.css";
 
 function NutritionPlanUpload() {
@@ -143,7 +144,7 @@ function NutritionPlanUpload() {
   };
 
   return (
-    <div className="nutrition-upload-page">
+    <main className="nutrition-upload-page">
 
       <header className="nutrition-upload-header">
 
@@ -154,7 +155,7 @@ function NutritionPlanUpload() {
             navigate(`/patients/${patientId}`)
           }
         >
-          ← Back to Patient
+          <AppIcon name="back" /> Back to Patient
         </button>
 
         <p className="upload-eyebrow">
@@ -190,7 +191,7 @@ function NutritionPlanUpload() {
           >
 
             <div className="upload-file-icon">
-              ↑
+              <AppIcon name="upload" />
             </div>
 
             <h2>
@@ -212,7 +213,7 @@ function NutritionPlanUpload() {
                 type="file"
                 accept=".xlsx,.xls,.csv,.pdf"
                 onChange={handleFileChange}
-                hidden
+                className="visually-hidden"
               />
             </label>
 
@@ -236,12 +237,13 @@ function NutritionPlanUpload() {
                 <button
                   type="button"
                   className="remove-file-button"
+                  aria-label="Remove selected file"
                   onClick={() => {
                     setFile(null);
                     setError("");
                   }}
                 >
-                  ×
+                  <AppIcon name="close" />
                 </button>
 
               </div>
@@ -250,7 +252,7 @@ function NutritionPlanUpload() {
           </div>
 
           {error && (
-            <div className="upload-error">
+            <div className="upload-error" role="alert">
               {error}
             </div>
           )}
@@ -298,7 +300,7 @@ function NutritionPlanUpload() {
 
       </section>
 
-    </div>
+    </main>
   );
 }
 

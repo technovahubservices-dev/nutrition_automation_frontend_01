@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { getReminderStatusLabel, isSuccessfulReminder } from "../reminderStatus";
+import AppIcon from "../components/AppIcon";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -14,10 +15,6 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const admin = JSON.parse(
-    localStorage.getItem("admin") || "null"
-  );
 
   useEffect(() => {
     loadDashboard();
@@ -253,118 +250,21 @@ function Dashboard() {
     );
   }, [todaysSchedules]);
 
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-    navigate("/login");
-  };
-
   if (loading) {
     return (
-      <div className="dashboard-loading">
+      <main className="dashboard-loading" role="status">
         <div className="loading-spinner"></div>
         <p>Loading dashboard...</p>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="dashboard-shell">
-
-      <aside className="sidebar">
-
-        <div className="brand">
-          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-          <div>
-            <h2>Holistic Healthnook</h2>
-            <span>Automation</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-
-          <button
-            className="nav-item active"
-          >
-            <span>▣</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() =>
-              navigate("/patients")
-            }
-          >
-            <span>♟</span>
-            Patients
-          </button>
-
-          <button
-  className="nav-item"
-  onClick={() => navigate("/nutrition-plans")}
->
-  <span>◆</span>
-  Nutrition Plans
-</button>
-
-          <button
-            className="nav-item"
-          >
-            <span>◈</span>
-            Schedule
-          </button>
-
-          <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
-            Reminder History
-          </button>
-
-        </nav>
-
-        <div className="sidebar-bottom">
-
-          <div className="admin-mini">
-
-            <div className="admin-avatar">
-              {(admin?.name || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div>
-              <strong>
-                {admin?.name || "Admin"}
-              </strong>
-
-              <span>
-                {admin?.email || ""}
-              </span>
-            </div>
-
-          </div>
-
-          <button
-            className="logout-button"
-            onClick={logout}
-          >
-            ⇥ Logout
-          </button>
-
-        </div>
-
-      </aside>
-
       <main className="dashboard-main">
 
         <header className="dashboard-header">
 
           <div>
-
-            <p className="eyebrow">
-              ADMIN PORTAL
-            </p>
 
             <h1>
               Dashboard
@@ -377,40 +277,24 @@ function Dashboard() {
 
           </div>
 
-          <div className="header-user">
-
-            <div className="header-avatar">
-              {(admin?.name || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div>
-              <strong>
-                {admin?.name || "Admin"}
-              </strong>
-
-              <span>
-                Administrator
-              </span>
-            </div>
-
-          </div>
+          <button type="button" className="dashboard-schedule-button" onClick={() => navigate("/schedule")}>
+            <AppIcon name="schedule" /> View Schedule
+          </button>
 
         </header>
 
         {error && (
-          <div className="dashboard-error">
+          <div className="dashboard-error" role="alert">
             {error}
           </div>
         )}
 
-        <section className="stats-grid">
+        <section className="stats-grid" aria-label="Dashboard metrics">
 
           <div className="stat-card">
 
             <div className="stat-icon patients-icon">
-              ♟
+              <AppIcon name="patients" />
             </div>
 
             <div>
@@ -432,7 +316,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon plans-icon">
-              ◆
+              <AppIcon name="plans" />
             </div>
 
             <div>
@@ -454,7 +338,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon reminder-icon">
-              ◈
+              <AppIcon name="reminders" />
             </div>
 
             <div>
@@ -476,7 +360,7 @@ function Dashboard() {
           <div className="stat-card">
 
             <div className="stat-icon sent-icon">
-              ✓
+              <AppIcon name="message" />
             </div>
 
             <div>
@@ -522,7 +406,7 @@ function Dashboard() {
             {sortedSchedules.length === 0 ? (
 
               <div className="empty-state">
-                <div>◈</div>
+                <div className="empty-icon"><AppIcon name="schedule" /></div>
                 <p>
                   No schedules available.
                 </p>
@@ -543,8 +427,6 @@ function Dashboard() {
                       <div className="schedule-time">
                         {schedule.time}
                       </div>
-
-                      <div className="schedule-line"></div>
 
                       <div className="schedule-info">
 
@@ -604,7 +486,7 @@ function Dashboard() {
             {patients.length === 0 ? (
 
               <div className="empty-state">
-                <div>♟</div>
+                <div className="empty-icon"><AppIcon name="patients" /></div>
                 <p>
                   No patients found.
                 </p>
@@ -689,7 +571,7 @@ function Dashboard() {
           {reminders.length === 0 ? (
 
             <div className="empty-state">
-              <div>✓</div>
+              <div className="empty-icon"><AppIcon name="reminders" /></div>
               <p>
                 No reminder activity yet.
               </p>
@@ -697,7 +579,7 @@ function Dashboard() {
 
           ) : (
 
-            <div className="reminder-table-wrapper">
+            <div className="reminder-table-wrapper" tabIndex={0} role="region" aria-label="Recent reminder activity table">
 
               <table className="reminder-table">
 
@@ -778,8 +660,6 @@ function Dashboard() {
         </section>
 
       </main>
-
-    </div>
   );
 }
 

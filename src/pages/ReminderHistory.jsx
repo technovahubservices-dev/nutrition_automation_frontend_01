@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { getReminderStatusLabel, reminderStatusLabels } from "../reminderStatus";
+import AppIcon from "../components/AppIcon";
 import "./ReminderHistory.css";
 
 function ReminderHistory() {
@@ -92,75 +93,9 @@ function ReminderHistory() {
   };
 
   return (
-    <div className="reminder-history-page">
-      <aside className="reminder-sidebar">
-        <div className="sidebar-brand">
-          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-          <div>
-            <strong>Nutrition</strong>
-            <span>Automation</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button
-            className="nav-item"
-            onClick={() => navigate("/dashboard")}
-          >
-            <span>▣</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => navigate("/patients")}
-          >
-            <span>♟</span>
-            Patients
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => navigate("/nutrition-plans")}
-          >
-            <span>◆</span>
-            Nutrition Plans
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => navigate("/schedule")}
-          >
-            <span>◈</span>
-            Schedule
-          </button>
-
-          <button className="nav-item active">
-            <span>✓</span>
-            Reminder History
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <button
-            className="nav-item"
-            onClick={() => {
-              localStorage.removeItem("adminToken");
-              localStorage.removeItem("admin");
-              navigate("/login");
-            }}
-          >
-            <span>⇥</span>
-            Logout
-          </button>
-        </div>
-      </aside>
-
       <main className="reminder-main">
-        <div className="reminder-header">
+        <header className="reminder-header">
           <div>
-            <p className="page-eyebrow">AUTOMATION</p>
             <h1>Reminder History</h1>
             <p>
               Track automated nutrition reminders and their current
@@ -171,19 +106,20 @@ function ReminderHistory() {
           <button
             className="refresh-button"
             onClick={loadReminderHistory}
+            disabled={loading}
           >
-            ? Refresh
+            <AppIcon name="refresh" /> Refresh
           </button>
-        </div>
+        </header>
 
-        <section className="reminder-stats">
+        <section className="reminder-stats" aria-label="Reminder totals">
           <div className="reminder-stat-card">
             <span>Total Reminders</span>
             <strong>{reminders.length}</strong>
           </div>
 
           {Object.entries(reminderStatusLabels).map(([status, label]) => (
-            <div className="reminder-stat-card" key={status}>
+            <div className={`reminder-stat-card stat-${status}`} key={status}>
               <span>{label}</span>
               <strong>{reminders.filter((item) => item.status === status).length}</strong>
             </div>
@@ -191,17 +127,17 @@ function ReminderHistory() {
         </section>
 
         {loading ? (
-          <div className="reminder-state">
+          <div className="reminder-state" role="status">
             <div className="loading-spinner"></div>
             <p>Loading reminder history...</p>
           </div>
         ) : error ? (
-          <div className="reminder-error">
+          <div className="reminder-error" role="alert">
             {error}
           </div>
         ) : sortedReminders.length === 0 ? (
           <div className="empty-reminder">
-            <div className="empty-icon">?</div>
+            <div className="empty-icon"><AppIcon name="reminders" /></div>
             <h2>No reminder history yet</h2>
             <p>
               Reminder history will appear here when the scheduler
@@ -220,7 +156,7 @@ function ReminderHistory() {
               </div>
             </div>
 
-            <div className="reminder-table-wrapper">
+            <div className="reminder-table-wrapper" tabIndex={0} role="region" aria-label="Reminder activity table">
               <table className="reminder-table">
                 <thead>
                   <tr>
@@ -296,7 +232,6 @@ function ReminderHistory() {
           </section>
         )}
       </main>
-    </div>
   );
 }
 

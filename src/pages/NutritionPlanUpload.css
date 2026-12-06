@@ -1,252 +1,59 @@
-.nutrition-upload-page {
-  min-height: 100vh;
-  padding: 32px;
-  background: #f7f8fa;
-  color: #172033;
-}
-
-.nutrition-upload-header {
-  max-width: 850px;
-  margin: 0 auto 25px;
-}
-
-.upload-back-button {
-  border: none;
-  background: transparent;
-  padding: 0;
-  margin-bottom: 24px;
-  color: #536174;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.upload-back-button:hover {
-  color: #172033;
-}
-
-.upload-eyebrow {
-  margin: 0 0 7px;
-  color: #7b8798;
-  font-size: 11px;
+.nutrition-upload-page { max-width: 860px; }
+.nutrition-upload-header { margin-bottom: 23px; }
+.upload-eyebrow, .preview-eyebrow, .preview-card-eyebrow {
+  color: var(--green-dark);
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.075em;
+  margin-bottom: 6px;
 }
-
-.nutrition-upload-header h1 {
-  margin: 0 0 10px;
-  font-size: 30px;
-}
-
-.upload-description {
-  max-width: 650px;
-  margin: 0;
-  color: #718096;
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.upload-card {
-  max-width: 850px;
-  margin: 0 auto;
-  background: white;
-  border: 1px solid #e7eaf0;
-  border-radius: 18px;
-  padding: 28px;
-  box-shadow: 0 4px 18px rgba(20, 30, 50, 0.05);
-}
-
+.upload-card { padding: clamp(14px, 3.2vw, 27px); }
+.upload-card form { display: grid; gap: 16px; }
 .upload-drop-zone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  border: 2px dashed #d8dde6;
-  border-radius: 16px;
-  padding: 48px 25px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  border: 1px dashed var(--field-line);
+  border-radius: 15px;
+  padding: clamp(16px, 4vw, 34px);
+  background: #fafbf7;
   text-align: center;
 }
-
+.upload-drop-zone-dragging, .upload-drop-zone:focus-within {
+  background: var(--mint);
+  border-color: var(--green-dark);
+}
 .upload-file-icon {
-  width: 58px;
-  height: 58px;
-  border-radius: 17px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f0f2f6;
-  color: #172033;
-  font-size: 25px;
-  font-weight: 700;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 5px;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--green-dark);
 }
-
-.upload-drop-zone h2 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.upload-drop-zone p {
-  margin: 0;
-  color: #7b8798;
-  font-size: 13px;
-}
-
-.upload-drop-zone > :is(h2, p, .upload-or, .upload-supported) {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.choose-file-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 18px;
-  border-radius: 10px;
-  background: #172033;
-  color: white;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.choose-file-button:hover {
-  opacity: 0.9;
-}
-
+.upload-file-icon svg { width: 25px; height: 25px; }
+.upload-or { color: var(--muted-ink); font-size: 0.8125rem; }
+.choose-file-button { position: relative; min-height: 44px; }
+.choose-file-button:has(input:focus-visible) { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.upload-supported { margin-top: 3px; }
 .selected-file {
-  box-sizing: border-box;
-  width: min(100%, 520px);
-  padding: 13px 15px;
-  border: 1px solid #e4e8ee;
-  border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: min(100%, 490px);
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
   text-align: left;
 }
-
-.selected-file div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.selected-file strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-}
-
-.selected-file span {
-  color: #8a94a3;
-  font-size: 11px;
-}
-
-.remove-file-button {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: #8a94a3;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.upload-error,
-.upload-success {
-  margin-top: 18px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-}
-
-.upload-error {
-  background: #fff0ef;
-  color: #bd3e32;
-  border: 1px solid #ffd7d3;
-}
-
-.upload-success {
-  background: #edf9f1;
-  color: #21864b;
-  border: 1px solid #d1efd9;
-}
-
-.upload-info {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 12px;
-  background: #f7f8fa;
-}
-
-.upload-info strong {
-  font-size: 13px;
-}
-
-.upload-info p {
-  margin: 6px 0 0;
-  color: #718096;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.upload-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.upload-cancel-button,
-.upload-submit-button {
-  border: none;
-  border-radius: 10px;
-  padding: 11px 18px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.upload-cancel-button {
-  background: #eef0f4;
-  color: #536174;
-}
-
-.upload-submit-button {
-  background: #172033;
-  color: white;
-}
-
-.upload-submit-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-  .nutrition-upload-page {
-    padding: 20px;
-  }
-
-  .upload-card {
-    padding: 18px;
-  }
-
-  .upload-drop-zone {
-    padding: 35px 15px;
-  }
-
-  .upload-actions {
-    flex-direction: column-reverse;
-  }
-
-  .upload-cancel-button,
-  .upload-submit-button {
-    width: 100%;
-  }
-}
-
-/* Shared premium page polish */
-.page-header, .dashboard-header { gap: 18px; }
-.page-header h1, .dashboard-header h1 { letter-spacing: -1px; }
+.selected-file strong { display: block; overflow-wrap: anywhere; }
+.selected-file span { color: var(--muted-ink); font-size: 0.8125rem; }
+.upload-info { border-radius: 12px; padding: 13px 15px; background: var(--mint); }
+.upload-info strong { color: var(--green-dark); }
+.upload-info p { margin-top: 4px; font-size: 0.875rem; }
+.upload-card .upload-error { margin: 0; }

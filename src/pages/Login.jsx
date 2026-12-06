@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import AppIcon from "../components/AppIcon";
 import "./Login.css";
 
 function Login() {
@@ -53,90 +54,67 @@ function Login() {
   };
 
   return (
-    <div className="login-page">
-      <div className="login-card">
-        <img className="login-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-        <div className="login-header">
-
-          <h1>Holistic Healthnook</h1>
-
-          <p>
-            Admin Portal
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-
-          <div className="form-group">
-            <label>Email</label>
-
-            <input
-              type="email"
-              placeholder="admin@nutrition.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              autoComplete="email"
-            />
+    <main className="login-page">
+      <div className="login-layout">
+        <div className="login-intro">
+          <div className="login-brand">
+            <img className="login-logo" src="/nutrition_logo.jpeg" width="56" height="56" alt="" />
+            <span>Nutrition Automation</span>
           </div>
-
-          <div className="form-group">
-            <label>Password</label>
-
-            <div className="password-input-wrap">
+          <p className="login-intro-name">Holistic Healthnook</p>
+          <p>Manage patients, nutrition plans, and reminders in one workspace.</p>
+          <a className="login-back" href="/"><AppIcon name="back" /> Back to website</a>
+        </div>
+        <section className="login-card" aria-labelledby="login-title">
+          <div className="login-header">
+            <h1 id="login-title">Sign in</h1>
+            <p>Enter your admin credentials to access the portal.</p>
+          </div>
+          <form onSubmit={handleSubmit} aria-busy={loading}>
+            <div className="form-group">
+              <label htmlFor="admin-email">Email address</label>
               <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
+                id="admin-email"
+                type="email"
+                placeholder="admin@nutrition.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                autoComplete="username"
               />
-              <button
-                type="button"
-                className="password-visibility-button"
-                onClick={() => setShowPassword((visible) => !visible)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-                aria-pressed={showPassword}
-              >
-                {showPassword ? (
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.5 0 9 7 9 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.9 7.8 3 12 3 12s3.5 7 9 7a9.8 9.8 0 0 0 3.1-.5" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                )}
-              </button>
             </div>
-          </div>
-
-          {error && (
-            <div className="login-error">
-              {error}
+            <div className="form-group">
+              <label htmlFor="admin-password">Password</label>
+              <div className="password-input-wrap">
+                <input
+                  id="admin-password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete="current-password"
+                />
+                <button
+                  type="button"
+                  className="password-visibility-button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                >
+                  <AppIcon name={showPassword ? "eyeOff" : "eye"} />
+                </button>
+              </div>
             </div>
-          )}
-
-          <button
-            type="submit"
-            className="login-button"
-            disabled={loading}
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-
-        </form>
-
-        <div className="login-footer">
-          Authorized nutritionist / doctor access only
-        </div>
-
+            {error && <div className="login-error" role="alert">{error}</div>}
+            <button type="submit" className="login-button" disabled={loading}>
+              {loading ? "Signing in..." : "Sign In"}
+              {!loading && <AppIcon name="arrow" />}
+            </button>
+          </form>
+          <p className="login-footer">For authorized healthcare staff.</p>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
 
 export default Login;
-

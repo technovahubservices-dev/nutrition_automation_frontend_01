@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { deleteNutritionPlan, getPlanPatient } from "../api/nutritionPlans";
+import AppIcon from "../components/AppIcon";
+import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./NutritionPlans.css";
 
 function NutritionPlans() {
+  const { confirmDelete, setNotice } = useAutomationFeedback();
   const navigate = useNavigate();
 
   const [plans, setPlans] = useState([]);
@@ -13,10 +16,6 @@ function NutritionPlans() {
   const [deletingId, setDeletingId] = useState(null);
   const [deleteError, setDeleteError] = useState("");
   const latestLoad = useRef(0);
-
-  const admin = JSON.parse(
-    localStorage.getItem("admin") || "null"
-  );
 
   useEffect(() => {
     loadPlans();
@@ -68,6 +67,7 @@ function NutritionPlans() {
   const getFileLabel = (fileType) => {
     if (fileType === "excel") return "Excel";
     if (fileType === "pdf") return "PDF";
+    if (fileType === "csv") return "CSV";
     return fileType || "—";
   };
 
@@ -85,7 +85,8 @@ function NutritionPlans() {
   };
 
   const handleDelete = async (plan) => {
-    if (deletingId || !window.confirm(
+    if (deletingId || !await confirmDelete(
+      "Delete nutrition plan",
       `Delete "${plan.fileName}"? Its active schedules will be disabled. Schedules and reminder history will be kept.`
     )) return;
 
@@ -93,6 +94,7 @@ function NutritionPlans() {
     setDeleteError("");
     try {
       await deleteNutritionPlan(api, plan._id, setPlans);
+      setNotice({ message: "Nutrition plan deleted." });
     } catch (err) {
       if (err.response?.status === 401) {
         logout();
@@ -105,78 +107,6 @@ function NutritionPlans() {
   };
 
   return (
-    <div className="dashboard-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-          <div>
-            <h2>Holistic Healthnook</h2>
-            <span>Automation</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button
-            className="nav-item"
-            onClick={() => navigate("/dashboard")}
-          >
-            <span>▣</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => navigate("/patients")}
-          >
-            <span>♟</span>
-            Patients
-          </button>
-
-          <button className="nav-item active">
-            <span>◆</span>
-            Nutrition Plans
-          </button>
-
-          <button onClick={() => navigate("/schedule")} className="nav-item">
-            <span>◈</span>
-            Schedule
-          </button>
-
-          <button onClick={() => navigate("/reminder-history")} className="nav-item">
-            <span>✓</span>
-            Reminder History
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="admin-mini">
-            <div className="admin-avatar">
-              {(admin?.name || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div>
-              <strong>
-                {admin?.name || "Admin"}
-              </strong>
-
-              <span>
-                {admin?.email || ""}
-              </span>
-            </div>
-          </div>
-
-          <button
-            className="logout-button"
-            onClick={logout}
-          >
-            ⇥ Logout
-          </button>
-        </div>
-      </aside>
-
       <main className="nutrition-plans-main">
         <div className="page-header">
           <div>
@@ -192,23 +122,23 @@ function NutritionPlans() {
             onClick={loadPlans}
             disabled={loading || Boolean(deletingId)}
           >
-            ↻ Refresh
+            <AppIcon name="refresh" /> Refresh
           </button>
         </div>
 
         {deleteError && <div className="plans-error plans-delete-error" role="alert">{deleteError}</div>}
         {loading ? (
-          <div className="plans-state">
+          <div className="plans-state" role="status">
             <div className="loading-spinner"></div>
             <p>Loading nutrition plans...</p>
           </div>
         ) : error ? (
-          <div className="plans-error">
+          <div className="plans-error" role="alert">
             {error}
           </div>
         ) : plans.length === 0 ? (
           <div className="empty-plans">
-            <div className="empty-icon">◆</div>
+            <div className="empty-icon"><AppIcon name="plans" /></div>
 
             <h2>No nutrition plans</h2>
 
@@ -235,7 +165,7 @@ function NutritionPlans() {
               </div>
             </div>
 
-            <div className="plans-table-wrapper">
+            <div className="plans-table-wrapper" tabIndex={0} role="region" aria-label="Nutrition plans table">
               <table className="plans-table">
                 <thead>
                   <tr>
@@ -278,9 +208,7 @@ function NutritionPlans() {
                         <td>
                           <div className="file-cell">
                             <span className="file-icon">
-                              {plan.fileType === "pdf"
-                                ? "PDF"
-                                : "XLS"}
+                              {plan.fileType === "excel" ? "XLS" : plan.fileType?.toUpperCase() || "FILE"}
                             </span>
 
                             <span
@@ -344,7 +272,6 @@ function NutritionPlans() {
           </div>
         )}
       </main>
-    </div>
   );
 }
 

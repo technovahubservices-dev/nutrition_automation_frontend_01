@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
+import Modal from "../components/Modal";
+import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
+import AppIcon from "../components/AppIcon";
 import "./Schedule.css";
 
 function Schedule() {
+  const { confirmDelete, setNotice } = useAutomationFeedback();
   const navigate = useNavigate();
 
   const [patients, setPatients] = useState([]);
@@ -21,10 +25,6 @@ function Schedule() {
     enabled: true
   });
   const [saving, setSaving] = useState(false);
-
-  const admin = JSON.parse(
-    localStorage.getItem("admin") || "null"
-  );
 
   useEffect(() => {
     loadSchedules();
@@ -174,6 +174,7 @@ function Schedule() {
   };
 
   const cancelEdit = () => {
+    setError("");
     setEditingId(null);
 
     setEditForm({
@@ -224,6 +225,7 @@ function Schedule() {
       );
 
       cancelEdit();
+      setNotice({ message: "Schedule changes saved." });
       await loadSchedules();
     } catch (err) {
       if (err.response?.status === 401) {
@@ -243,8 +245,9 @@ function Schedule() {
   };
 
   const handleDelete = async (schedule) => {
-    const confirmed = window.confirm(
-      `Delete "${schedule.activity}" at ${formatScheduleTime(schedule.time)}?`
+    const confirmed = await confirmDelete(
+      "Delete reminder schedule",
+      `Delete "${schedule.activity}" at ${formatTime(schedule.time)}?`
     );
 
     if (!confirmed) {
@@ -256,6 +259,7 @@ function Schedule() {
         `/schedules/${schedule._id}`
       );
 
+      setNotice({ message: "Schedule deleted." });
       await loadSchedules();
     } catch (err) {
       setError(
@@ -265,95 +269,7 @@ function Schedule() {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-    navigate("/login");
-  };
-
   return (
-    <div className="dashboard-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <img className="brand-logo" src="/nutrition_logo.jpeg" alt="Holistic Healthnook" />
-
-          <div>
-            <h2>Holistic Healthnook</h2>
-            <span>Automation</span>
-          </div>
-        </div>
-
-        <nav className="sidebar-nav">
-          <button
-            className="nav-item"
-            onClick={() => navigate("/dashboard")}
-          >
-            <span>▣</span>
-            Dashboard
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() => navigate("/patients")}
-          >
-            <span>♟</span>
-            Patients
-          </button>
-
-          <button
-            className="nav-item"
-            onClick={() =>
-              navigate("/nutrition-plans")
-            }
-          >
-            <span>◆</span>
-            Nutrition Plans
-          </button>
-
-          <button className="nav-item active">
-            <span>◈</span>
-            Schedule
-          </button>
-
-          <button
-            onClick={() =>
-              navigate("/reminder-history")
-            }
-            className="nav-item"
-          >
-            <span>✓</span>
-            Reminder History
-          </button>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <div className="admin-mini">
-            <div className="admin-avatar">
-              {(admin?.name || "A")
-                .charAt(0)
-                .toUpperCase()}
-            </div>
-
-            <div>
-              <strong>
-                {admin?.name || "Admin"}
-              </strong>
-
-              <span>
-                {admin?.email || ""}
-              </span>
-            </div>
-          </div>
-
-          <button
-            className="logout-button"
-            onClick={logout}
-          >
-            ⇥ Logout
-          </button>
-        </div>
-      </aside>
-
       <main className="schedule-main">
         <div className="page-header">
           <div>
@@ -369,27 +285,25 @@ function Schedule() {
             className="refresh-button"
             onClick={loadSchedules}
           >
-            ↻ Refresh
+            <AppIcon name="refresh" /> Refresh
           </button>
         </div>
 
         {loading ? (
-          <div className="schedule-state">
+          <div className="schedule-state" role="status">
             <div className="loading-spinner"></div>
 
             <p>
               Loading schedules...
             </p>
           </div>
-        ) : error ? (
-          <div className="schedule-error">
+        ) : error && !editingId ? (
+          <div className="schedule-error" role="alert">
             {error}
           </div>
         ) : sortedSchedules.length === 0 ? (
           <div className="empty-schedule">
-            <div className="empty-icon">
-              ◈
-            </div>
+            <div className="empty-icon"><AppIcon name="schedule" /></div>
 
             <h2>
               No schedules found
@@ -425,7 +339,7 @@ function Schedule() {
               </div>
             </div>
 
-            <div className="schedule-table-wrapper">
+            <div className="schedule-table-wrapper" tabIndex={0} role="region" aria-label="Reminder schedule table">
               <table className="schedule-table">
                 <thead>
                   <tr>
@@ -510,6 +424,7 @@ function Schedule() {
                                 ? "status-toggle active"
                                 : "status-toggle"
                             }
+                            aria-pressed={schedule.enabled !== false}
                             onClick={() =>
                               handleToggle(
                                 schedule
@@ -569,27 +484,31 @@ function Schedule() {
         )}
 
         {editingId && (
-          <div className="schedule-edit-overlay">
+          <Modal labelId="schedule-dialog-title" onClose={() => !saving && cancelEdit()}>
             <div className="schedule-edit-modal">
               <div className="schedule-edit-header">
                 <div>
                   <p>Edit Schedule</p>
-                  <h2>Update Reminder</h2>
+                  <h2 id="schedule-dialog-title">Update Reminder</h2>
                 </div>
 
                 <button
                   className="schedule-edit-close"
+                  type="button"
+                  aria-label="Close schedule editor"
                   onClick={cancelEdit}
                   disabled={saving}
                 >
-                  ×
+                  <AppIcon name="close" />
                 </button>
               </div>
 
               <div className="schedule-edit-form">
+                {error && <div className="schedule-error" role="alert">{error}</div>}
                 <label>
                   Time
                   <input
+                    data-initial-focus
                     value={editForm.time}
                     onChange={(event) =>
                       updateEditField(
@@ -706,10 +625,9 @@ function Schedule() {
                 </button>
               </div>
             </div>
-          </div>
+          </Modal>
         )}
       </main>
-    </div>
   );
 }
 

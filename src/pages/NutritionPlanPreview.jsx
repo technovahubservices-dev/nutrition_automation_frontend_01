@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import api from "../api/api";
+import AppIcon from "../components/AppIcon";
 import "./NutritionPlanPreview.css";
 
 function NutritionPlanPreview() {
@@ -156,7 +157,7 @@ function NutritionPlanPreview() {
 
   if (!plan) {
     return (
-      <div className="nutrition-preview-page">
+      <main className="nutrition-preview-page">
         <div className="preview-error-card">
           <h2>Preview unavailable</h2>
           <p>The uploaded nutrition plan preview is no longer available on this page.</p>
@@ -164,18 +165,18 @@ function NutritionPlanPreview() {
             Upload Again
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="nutrition-preview-page">
+    <main className="nutrition-preview-page">
       <header className="preview-header">
         <button
           className="preview-back-button"
           onClick={() => navigate(`/patients/${patientId}`)}
         >
-          ← Back to Patient
+          <AppIcon name="back" /> Back to Patient
         </button>
 
         <p className="preview-eyebrow">REVIEW &amp; VERIFY</p>
@@ -200,7 +201,7 @@ function NutritionPlanPreview() {
         </div>
       </section>
 
-      {error && <div className="preview-error">{error}</div>}
+      {error && <div className="preview-error" role="alert">{error}</div>}
 
       <section className="preview-card">
         <div className="preview-card-header">
@@ -213,57 +214,60 @@ function NutritionPlanPreview() {
           </button>
         </div>
 
-        <div className="schedule-table-wrapper">
-          <table className="preview-table">
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Activity</th>
-                <th>Message</th>
-                <th>Day-specific messages</th>
-                <th>Start date</th>
-                <th>Duration (days)</th>
-                <th>WhatsApp</th>
-                <th></th>
+        <div className="schedule-table-wrapper" tabIndex={0} role="region" aria-label="Extracted schedule editor">
+          <table className="preview-table" role="table" aria-label="Extracted schedules">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Time</th>
+                <th role="columnheader" scope="col">Activity</th>
+                <th role="columnheader" scope="col">Message</th>
+                <th role="columnheader" scope="col">Day-specific messages</th>
+                <th role="columnheader" scope="col">Start date</th>
+                <th role="columnheader" scope="col">Duration (days)</th>
+                <th role="columnheader" scope="col">WhatsApp</th>
+                <th role="columnheader" scope="col">Actions</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {schedules.length === 0 ? (
-                <tr>
-                  <td colSpan="8" className="empty-preview">
+                <tr role="row">
+                  <td role="cell" colSpan="8" className="empty-preview">
                     No schedule entries. Click "Add Schedule" to add one.
                   </td>
                 </tr>
               ) : (
                 schedules.map((row, index) => (
-                  <tr key={index}>
-                    <td>
+                  <tr key={index} role="row">
+                    <td role="cell" data-label="Time">
                       <input
                         value={row.time}
                         onChange={(event) => updateRow(index, "time", event.target.value)}
                         placeholder="08:00 AM"
+                        aria-label={`Time for schedule ${index + 1}`}
                       />
                     </td>
-                    <td>
+                    <td role="cell" data-label="Activity">
                       <input
                         value={row.activity}
                         onChange={(event) => updateRow(index, "activity", event.target.value)}
                         placeholder="Breakfast"
+                        aria-label={`Activity for schedule ${index + 1}`}
                       />
                     </td>
-                    <td>
+                    <td role="cell" data-label="Message">
                       <input
                         value={row.message}
                         onChange={(event) => updateRow(index, "message", event.target.value)}
                         placeholder="Have breakfast"
+                        aria-label={`Message for schedule ${index + 1}`}
                       />
                     </td>
-                    <td>
+                    <td role="cell" data-label="Day-specific messages">
                       {Array.isArray(row.dayMessages) && row.dayMessages.length > 0 ? (
                         <details>
                           <summary>{row.dayMessages.length} day entries</summary>
                           {row.dayMessages.map((entry, dayIndex) => (
-                            <label key={entry.day} style={{ display: "block", margin: "8px 0" }}>
+                            <label key={entry.day} className="preview-day-message">
                               <span>Day {entry.day}</span>
                               <textarea
                                 value={entry.message}
@@ -284,7 +288,7 @@ function NutritionPlanPreview() {
                         <span>Standard message</span>
                       )}
                     </td>
-                    <td>
+                    <td role="cell" data-label="Start date">
                       <input
                         type="date"
                         value={row.startDate || ""}
@@ -292,7 +296,7 @@ function NutritionPlanPreview() {
                         aria-label={`Start date for schedule ${index + 1}`}
                       />
                     </td>
-                    <td>
+                    <td role="cell" data-label="Duration (days)">
                       <input
                         type="number"
                         min="1"
@@ -302,18 +306,19 @@ function NutritionPlanPreview() {
                         aria-label={`Duration in days for schedule ${index + 1}`}
                       />
                     </td>
-                    <td>
+                    <td role="cell" data-label="WhatsApp">
                       <label className="whatsapp-toggle">
                         <input
                           type="checkbox"
+                          aria-label={`WhatsApp reminders for schedule ${index + 1}`}
                           checked={row.whatsappEnabled}
                           onChange={(event) => updateRow(index, "whatsappEnabled", event.target.checked)}
                         />
                         <span>{row.whatsappEnabled ? "On" : "Off"}</span>
                       </label>
                     </td>
-                    <td>
-                      <button className="remove-row-button" onClick={() => removeRow(index)}>
+                    <td role="cell">
+                      <button className="remove-row-button" aria-label={`Remove schedule ${index + 1}`} onClick={() => removeRow(index)}>
                         Remove
                       </button>
                     </td>
@@ -346,7 +351,7 @@ function NutritionPlanPreview() {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

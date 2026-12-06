@@ -9,6 +9,8 @@ import NutritionPlanPreview from "./pages/NutritionPlanPreview";
 import NutritionPlans from "./pages/NutritionPlans";
 import Schedule from "./pages/Schedule";
 import ReminderHistory from "./pages/ReminderHistory";
+import AutomationLayout from "./components/AutomationLayout";
+import AutomationFeedback from "./components/AutomationFeedback";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("adminToken");
@@ -17,7 +19,11 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/" replace />;
   }
 
-  return children;
+  return (
+    <AutomationFeedback>
+      <AutomationLayout>{children}</AutomationLayout>
+    </AutomationFeedback>
+  );
 }
 
 function LoginRedirect() {
