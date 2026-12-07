@@ -20,10 +20,6 @@
 @media(max-width:640px){.hero-visual:hover>img{transform:none}.reveal{transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-.main-nav .mobile-sign-in { display: none; }
-@media (max-width: 640px) {
-  .main-nav .mobile-sign-in { display: block; }
-}
 #root{overflow:hidden}
 :root{--line:#e7e5da;--ink:#28352b;--mint:#e5f2ea;--mint-deep:#86b79a}
 .brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}

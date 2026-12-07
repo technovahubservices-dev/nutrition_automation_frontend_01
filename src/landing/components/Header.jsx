@@ -11,8 +11,7 @@ export default function Header() {
     <a className="brand" href="#top" onClick={closeMenu}><span className="brand-mark"><img src="/nutrition_logo.jpeg" alt="" /></span><span>HOLISTIC HEALTHNOOK</span></a>
     <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
       {links.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-      <a className="mobile-sign-in" href="/automation" onClick={closeMenu}>Sign in</a>
     </nav>
-    <div className="header-actions"><a className="sign-in" href="/automation">Sign in</a><Button href="#contact">Book a consultation <Icon>arrow_forward</Icon></Button><button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon>{menuOpen ? 'close' : 'menu'}</Icon></button></div>
+    <div className="header-actions"><Button href="#contact">Book a consultation <Icon>arrow_forward</Icon></Button><button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon>{menuOpen ? 'close' : 'menu'}</Icon></button></div>
   </header>
 }
