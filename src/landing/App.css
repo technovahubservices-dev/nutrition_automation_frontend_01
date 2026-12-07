@@ -34,6 +34,10 @@
 @media(max-width:900px){.site-header{min-height:82px}.brand-mark{width:56px;height:56px}}
 @media(max-width:640px){.site-header{min-height:72px;padding-inline:14px;gap:12px}.brand{gap:7px;font-size:18px;min-width:0}.brand-mark{width:48px;height:48px;border-radius:12px}.header-actions{flex:0 0 auto}}
 @media(max-width:360px){.site-header{min-height:68px}.brand-mark{width:44px;height:44px;border-radius:11px}}
+
+/* Two approved review placeholders remain after removing the third card. */
+.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px;margin-inline:auto}
+@media(max-width:640px){.reviews-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.header-actions>.button{display:none}}
 
 /* Consultation-led landing page sections */
