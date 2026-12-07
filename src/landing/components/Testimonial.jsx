@@ -1,7 +1,12 @@
 import Icon from './Icon.jsx'
+import SectionHeading from './SectionHeading.jsx'
 
-const results = [['Energy', 'Feeling more vibrant'], ['Digestion', 'More comfortable'], ['Consistency', 'Habits that stick']]
+const reviews = [
+  { label: 'Editable placeholder 01', text: 'Approved patient feedback can be added here when available.' },
+  { label: 'Editable placeholder 02', text: 'Approved patient feedback can be added here when available.' },
+  { label: 'Editable placeholder 03', text: 'Approved patient feedback can be added here when available.' },
+]
 
 export default function Testimonial() {
-  return <section className="section-band" id="stories"><div className="section-wrap"><article className="testimonial"><div className="member"><div className="avatar">ER</div><div className="stars" aria-label="5 out of 5 stars">★★★★★</div><strong>Elena Rostova</strong><span>Holistic Healthnook member · 6 months</span></div><div className="quote"><Icon>format_quote</Icon><blockquote>“I have more energy and feel confident making choices that work for me. The small, steady changes made all the difference.”</blockquote><div className="results">{results.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></div></article></div></section>
+  return <section className="reviews-section section-band" id="reviews"><div className="section-wrap"><SectionHeading eyebrow="Patient experiences" title="Experiences That Inspire Healthier Choices" description="Every individual's journey is unique. Discover experiences shared by people who have received nutrition guidance." /><div className="reviews-grid">{reviews.map(review => <article className="review-card" key={review.label}><div className="stars" aria-label="Rating placeholder">★★★★★</div><blockquote>“{review.text}”</blockquote><strong>{review.label}</strong><span>Replace with approved review details</span><Icon className="review-quote">format_quote</Icon></article>)}</div></div></section>
 }

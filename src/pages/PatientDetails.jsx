@@ -5,6 +5,7 @@ import Modal from "../components/Modal";
 import AppIcon from "../components/AppIcon";
 import HealthAssessmentForm from "../components/HealthAssessmentForm";
 import PatientDocuments from "../components/PatientDocuments";
+import PatientProfilePhoto from "../components/PatientProfilePhoto";
 import { assessmentSections, createHealthAssessment, serializeHealthAssessment, updateHealthAssessmentAnswer } from "../forms/healthAssessment";
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./PatientDetails.css";
@@ -358,9 +359,7 @@ function PatientDetails() {
 
         <div className="details-header">
           <div className="patient-title-section">
-            <div className="patient-large-avatar">
-              {patient.name?.charAt(0).toUpperCase() || "P"}
-            </div>
+            <PatientProfilePhoto patientId={patientId} patientName={patient.name} />
 
             <div>
               <h1>{patient.name}</h1>

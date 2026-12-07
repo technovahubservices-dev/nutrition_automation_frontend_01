@@ -1,11 +1,10 @@
 import './App.css'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import About from './components/About.jsx'
 import Methodology from './components/Methodology.jsx'
-import DailySample from './components/DailySample.jsx'
 import Testimonial from './components/Testimonial.jsx'
 import Assessment from './components/Assessment.jsx'
-import TrustBanner from './components/TrustBanner.jsx'
 import Footer from './components/Footer.jsx'
 import { useEffect } from 'react'
 
@@ -14,7 +13,7 @@ export default function App() {
     // A direct hash link can arrive before the landing bundle has rendered its target.
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
 
-    const targets = document.querySelectorAll('.hero-copy, .hero-visual, .heading-row, .method-card, .macro-panel, .meal-card, .testimonial, .assessment-copy, .lead-form, .trust-banner, .footer-grid > div')
+    const targets = document.querySelectorAll('.hero-copy, .hero-visual, .heading-row, .about-visual, .about-copy, .method-card, .review-card, .contact-copy, .consultation-form, .footer-grid > div')
     targets.forEach((target) => target.classList.add('reveal'))
 
     const observer = new IntersectionObserver((entries) => {
@@ -34,5 +33,5 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  return <><Header/><main><Hero/><Methodology/><DailySample/><Testimonial/><Assessment/><TrustBanner/></main><Footer/></>
+  return <><Header/><main><Hero/><About/><Methodology/><Testimonial/><Assessment/></main><Footer/></>
 }

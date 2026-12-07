@@ -5,7 +5,9 @@ export const meals = [
 ]
 
 export const methods = [
-  { icon: 'query_stats', badge: 'Continuous biomarkers', title: 'Personalized nutrition coaching', text: 'Track meaningful habits and nutrition markers, then adjust your plan as your needs change.', footer: 'Personalized support' },
-  { icon: 'soup_kitchen', badge: 'Bioavailable nutrition', title: 'Farm-to-table whole food recipes', text: 'Seasonal, plant-rich recipes with simple ingredients, designed for everyday cooking.', footer: 'Under 25 minutes' },
-  { icon: 'ecg_heart', badge: 'Sustainable habits', title: 'Guidance that fits your life', text: 'Build practical routines with a certified nutrition professional at your side.', footer: 'One step at a time' },
+  { icon: 'forum', badge: 'Step one', title: 'Understand Your Needs', text: 'We begin by understanding your lifestyle, health concerns, preferences and goals.', footer: 'Personalized consultation' },
+  { icon: 'fact_check', badge: 'Step two', title: 'Know Your Health Better', text: 'A detailed assessment helps identify the right nutritional approach for you.', footer: 'Comprehensive assessment' },
+  { icon: 'edit_note', badge: 'Step three', title: 'Nutrition Designed Around You', text: 'Receive practical nutrition recommendations and meal planning tailored to your needs.', footer: 'Customized planning' },
+  { icon: 'spa', badge: 'Step four', title: 'Guidance That Fits Your Life', text: 'Build realistic food and lifestyle habits that work with your everyday routine.', footer: 'One step at a time' },
+  { icon: 'follow_the_signs', badge: 'Step five', title: 'Support Beyond the First Consultation', text: 'Continue your journey with follow-ups, guidance and ongoing support.', footer: 'Continuous guidance' },
 ]

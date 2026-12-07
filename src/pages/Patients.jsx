@@ -5,6 +5,7 @@ import Modal from "../components/Modal";
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import AppIcon from "../components/AppIcon";
 import HealthAssessmentForm from "../components/HealthAssessmentForm";
+import PatientProfilePhoto from "../components/PatientProfilePhoto";
 import { createHealthAssessment, hasHealthAssessmentAnswers, serializeHealthAssessment, updateHealthAssessmentAnswer } from "../forms/healthAssessment";
 import "./Patients.css";
 
@@ -368,11 +369,7 @@ function Patients() {
 
                           <div className="patient-cell">
 
-                            <div className="patient-table-avatar">
-                              {patient.name
-                                ?.charAt(0)
-                                .toUpperCase()}
-                            </div>
+                            <PatientProfilePhoto patientId={patient._id} patientName={patient.name} compact />
 
                             <div>
                               <strong>

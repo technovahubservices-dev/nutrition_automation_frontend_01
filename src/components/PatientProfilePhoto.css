@@ -1,0 +1,12 @@
+.patient-profile-photo { display: flex; align-items: center; gap: 14px; }
+.patient-profile-photo-frame { position: relative; display: grid; flex: none; place-items: center; width: clamp(64px, 8vw, 88px); height: clamp(64px, 8vw, 88px); overflow: hidden; border-radius: 20px; background: var(--mint); color: var(--green-dark); font-size: 1.7rem; font-weight: 750; }
+.patient-profile-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.patient-profile-photo-loading { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / .5) 50%, transparent 80%); animation: profile-photo-shimmer 1.2s infinite; }
+.patient-profile-photo-controls { display: grid; gap: 7px; }
+.patient-profile-photo-controls input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.patient-profile-photo-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; background: var(--surface); color: var(--green-dark); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+.patient-profile-photo-controls button:disabled { cursor: wait; opacity: .65; }
+.patient-profile-photo-controls .patient-profile-photo-remove { color: var(--berry-ink); }
+.patient-profile-photo-controls p { margin: 0; color: var(--berry-ink); font-size: .75rem; }
+.patient-profile-photo-compact .patient-profile-photo-frame { width: 38px; height: 38px; border-radius: 11px; font-size: 1rem; }
+@keyframes profile-photo-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
