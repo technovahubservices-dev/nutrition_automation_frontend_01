@@ -1,0 +1,37 @@
+.documents-card { grid-column: 1 / -1; min-width: 0; }
+.documents-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+.documents-heading h2 { margin: 0; }
+.documents-description { margin-top: 5px; font-size: 0.875rem; }
+.documents-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.documents-upload-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; white-space: nowrap; }
+.documents-upload-button svg { width: 17px; height: 17px; }
+.documents-error { margin: 0 0 12px; color: var(--berry-ink); font-weight: 600; }
+.documents-state { padding-block: 18px; color: var(--muted-ink); }
+.documents-empty { display: flex; align-items: center; gap: 13px; border: 1px dashed var(--line); border-radius: 12px; padding: 18px; }
+.documents-empty-icon, .patient-document-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 11px; color: var(--green-dark); background: var(--mint); }
+.documents-empty p { margin: 4px 0 0; font-size: 0.875rem; }
+.patient-document-list { list-style: none; margin: 0; padding: 0; }
+.patient-document-row { display: flex; align-items: center; gap: 12px; min-width: 0; border-top: 1px solid var(--line); padding-block: 12px; }
+.patient-document-info { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.patient-document-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.patient-document-info span { color: var(--muted-ink); font-size: 0.8125rem; }
+.patient-document-actions { display: flex; gap: 8px; }
+.patient-document-actions button { min-width: 68px; min-height: 36px; border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.patient-document-actions .document-view-button { border-color: var(--green); color: var(--green-dark); }
+.patient-document-actions .document-delete-button { color: var(--berry-ink); }
+.patient-document-actions button:hover:not(:disabled) { background: var(--canvas); }
+.patient-document-actions button:focus-visible, .documents-upload-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 35%, transparent); outline-offset: 2px; }
+.patient-document-actions button:disabled, .documents-upload-button:disabled { cursor: wait; opacity: .65; }
+.patient-document-preview-dialog { display: flex; flex-direction: column; width: min(1000px, 90vw); height: min(86vh, 900px); }
+.patient-document-preview-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.patient-document-preview-header h2 { overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+.patient-document-preview-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+@media (max-width: 600px) {
+  .documents-heading { align-items: flex-start; flex-direction: column; }
+  .documents-upload-button { width: 100%; }
+  .patient-document-row { align-items: flex-start; flex-wrap: wrap; }
+  .patient-document-info { flex-basis: calc(100% - 56px); }
+  .patient-document-actions { width: 100%; padding-left: 54px; }
+  .patient-document-actions button { flex: 1; }
+  .patient-document-preview-dialog { width: 94vw; height: 84vh; }
+}

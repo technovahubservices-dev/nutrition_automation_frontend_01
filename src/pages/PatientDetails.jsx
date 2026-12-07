@@ -4,6 +4,7 @@ import api from "../api/api";
 import Modal from "../components/Modal";
 import AppIcon from "../components/AppIcon";
 import HealthAssessmentForm from "../components/HealthAssessmentForm";
+import PatientDocuments from "../components/PatientDocuments";
 import { assessmentSections, createHealthAssessment, serializeHealthAssessment, updateHealthAssessmentAnswer } from "../forms/healthAssessment";
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./PatientDetails.css";
@@ -537,6 +538,8 @@ function PatientDetails() {
               + Upload Nutrition Plan
             </button>
           </section>
+
+          <PatientDocuments key={patientId} patientId={patientId} />
 
           {/* REMINDER SCHEDULE */}
           <section className="details-card schedule-card">

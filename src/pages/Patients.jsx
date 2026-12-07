@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import Modal from "../components/Modal";
@@ -33,32 +33,44 @@ function Patients() {
     active: true
   });
 
-  useEffect(() => {
-    loadPatients();
+  const logout = useCallback(() => {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
+    navigate("/login");
+  }, [navigate]);
+
+  const fetchPatients = useCallback(() => api.get("/customers"), []);
+  const applyPatientResponse = useCallback((response) => {
+    setError("");
+    setPatients(response.data || []);
   }, []);
+  const handlePatientLoadError = useCallback((err) => {
+    if (err.response?.status === 401) {
+      logout();
+      return;
+    }
+    setError(err.response?.data?.message || "Failed to load patients");
+  }, [logout]);
 
-  const loadPatients = async () => {
+  const loadPatients = useCallback(async () => {
+    setLoading(true);
     try {
-      setLoading(true);
-      setError("");
-
-      const response = await api.get("/customers");
-
-      setPatients(response.data || []);
+      applyPatientResponse(await fetchPatients());
     } catch (err) {
-      if (err.response?.status === 401) {
-        logout();
-        return;
-      }
-
-      setError(
-        err.response?.data?.message ||
-        "Failed to load patients"
-      );
+      handlePatientLoadError(err);
     } finally {
       setLoading(false);
     }
-  };
+  }, [applyPatientResponse, fetchPatients, handlePatientLoadError]);
+
+  useEffect(() => {
+    let current = true;
+    fetchPatients()
+      .then((response) => { if (current) applyPatientResponse(response); })
+      .catch((err) => { if (current) handlePatientLoadError(err); })
+      .finally(() => { if (current) setLoading(false); });
+    return () => { current = false; };
+  }, [applyPatientResponse, fetchPatients, handlePatientLoadError]);
 
   const resetForm = () => {
     setForm({
@@ -127,12 +139,6 @@ function Patients() {
     }));
   };
 
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-    navigate("/login");
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (savingPatient) return;
@@ -185,11 +191,15 @@ function Patients() {
     try {
       setError("");
 
-      await api.delete(
+      const response = await api.delete(
         `/customers/${patient._id}`
       );
 
-      setNotice({ message: "Patient deleted." });
+      setNotice({
+        message: response.status === 202
+          ? "Patient deletion queued; private document cleanup will continue."
+          : "Patient deleted."
+      });
       await loadPatients();
     } catch (err) {
       if (err.response?.status === 401) {

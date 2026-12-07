@@ -24,3 +24,5 @@
 @media (max-width: 640px) {
   .main-nav .mobile-sign-in { display: block; }
 }
+#root{overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:inherit}

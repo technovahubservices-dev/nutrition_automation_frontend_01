@@ -9,7 +9,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
-        <span className="brand-mark"><Icon>spa</Icon></span><span>NutriLife</span>
+        <span className="brand-mark"><img src="/nutrition_logo.jpeg" alt="" /></span><span>Holistic Healthnook</span>
       </a>
       <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}

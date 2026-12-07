@@ -15,7 +15,7 @@ const server = createServer(async (request, response) => {
   if (path.startsWith("/api/")) {
     if (request.method === "DELETE" && path === "/api/customers/test-patient") deletionRequests++;
     const data = path === "/api/customers" ? [patient] : [];
-    response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(data));
+    response.writeHead(request.method === "DELETE" ? 202 : 200, { "Content-Type": "application/json" }).end(JSON.stringify(data));
     return;
   }
 
@@ -188,7 +188,7 @@ try {
 
   await openDelete();
   await evaluate(`(() => { const handler = ${captureConfirm}; handler(); handler(); })()`);
-  await waitFor("!document.querySelector('dialog[open]') && document.querySelector('.app-notice')?.textContent.includes('Patient deleted.')");
+  await waitFor("!document.querySelector('dialog[open]') && document.querySelector('.app-notice')?.textContent.includes('Patient deletion queued')");
   assert.equal(deletionRequests, 1);
   console.log("E Same-route confirmation sends exactly one DELETE");
 } finally {
