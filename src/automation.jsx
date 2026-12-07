@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import "./typography.css";
 import App from "./App.jsx";
+import "./automationTypography.css";
 
 document.title = "Holistic Healthnook";
 document.querySelector('meta[name="description"]')?.remove();

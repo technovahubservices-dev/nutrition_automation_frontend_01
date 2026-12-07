@@ -1,0 +1,76 @@
+/* Final authenticated-app type and color layer. Loaded after page styles so the
+   schedule/table rules cannot reintroduce the older heavy green treatment. */
+:root {
+  --green: #7fae8b;
+  --green-dark: #6b9b7a;
+  --green-hover: #5f8f6e;
+  --mint: #eaf4ec;
+  --canvas: #f7f9f7;
+  --surface: #ffffff;
+  --quiet: #f4f8f3;
+  --ink: #303a33;
+  --muted-ink: #737c75;
+  --line: #e5eae5;
+  --font-body: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body { font-family: var(--font-body); color: var(--ink); font-weight: 400; line-height: 1.55; }
+h1, h2, h3, h4, .app-brand strong, .app-breadcrumb strong { font-family: var(--font-display); color: var(--ink); }
+h1 { font-weight: 650; letter-spacing: -0.035em; }
+h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
+p, small { color: var(--muted-ink); font-weight: 400; }
+label, th { font-weight: 500; }
+button, input, select, textarea { font-family: var(--font-body); }
+button { font-weight: 550; }
+
+.app-brand strong { font-weight: 600; }
+.app-brand span, .app-breadcrumb, .app-account div > span { color: var(--muted-ink); }
+.app-nav a, .app-sign-out { color: var(--muted-ink); font-weight: 500; }
+.app-nav a.active { color: #5f8f6e; background: var(--mint); font-weight: 600; box-shadow: inset 3px 0 var(--green); }
+.app-menu-button { color: var(--green-dark); }
+
+:where(.numeric, .stat-card strong, .reminder-stat-card strong, .count-badge,
+  .schedule-time, .time-value, .health-assessment-progress, table td,
+  .plan-summary strong, .patient-status, .status, time) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.stat-card strong, .reminder-stat-card strong { color: #5f8f6e; font-weight: 600; letter-spacing: -0.02em; }
+.count-badge { color: #5f8f6e; background: var(--mint); font-weight: 550; }
+
+.schedule-table .time-value,
+.dashboard-main .schedule-time,
+.patient-details-main .schedule-time {
+  color: #6b9b7a;
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: 0.015em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.schedule-table .activity-value { color: var(--ink); font-weight: 500; }
+.schedule-table .message-value { color: var(--muted-ink); font-weight: 400; line-height: 1.5; }
+.schedule-table .status-toggle,
+.schedule-table .whatsapp-on,
+.schedule-table .whatsapp-off,
+.status-badge,
+.patient-status,
+.plan-status,
+.reminder-status { color: #6b9b7a; background: var(--mint); font-weight: 550; }
+.schedule-table .status-toggle:not(.active), .schedule-table .whatsapp-off { color: var(--muted-ink); background: var(--quiet); }
+.schedule-table th, table th { color: var(--muted-ink); font-weight: 550; letter-spacing: 0.045em; }
+table td { color: var(--muted-ink); font-weight: 400; }
+table td strong { color: var(--ink); font-weight: 550; }
+
+.health-assessment-progress { color: #6b9b7a; font-weight: 550; }
+.health-assessment-step-number { color: #5f8f6e; background: var(--mint); font-weight: 650; }
+.health-assessment-field > label, .health-assessment-choice legend { font-weight: 500; }
+.health-assessment-section > summary { font-weight: 600; }
+
+.stat-icon { color: #6b9b7a; background: var(--mint); }
+.dashboard-schedule-button, .action-view, .view-button, .view-patient-button { color: #6b9b7a; }
+.app-notice { color: #5f8f6e; background: var(--mint); }
+
+@media (max-width: 620px) {
+  .schedule-table .time-value, .dashboard-main .schedule-time, .patient-details-main .schedule-time { font-size: 0.8125rem; }
+}
