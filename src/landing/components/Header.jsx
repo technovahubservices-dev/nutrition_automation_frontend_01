@@ -8,7 +8,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   return <header className="site-header">
-    <a className="brand" href="#top" onClick={closeMenu}><span className="brand-mark"><img src="/nutrition_logo.jpeg" alt="" /></span><span>Holistic Healthnook</span></a>
+    <a className="brand" href="#top" onClick={closeMenu}><span className="brand-mark"><img src="/nutrition_logo.jpeg" alt="" /></span><span>HOLISTIC HEALTHNOOK</span></a>
     <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
       {links.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
       <a className="mobile-sign-in" href="/automation" onClick={closeMenu}>Sign in</a>

@@ -4,7 +4,7 @@ import SectionHeading from './SectionHeading.jsx'
 const highlights = [
   { icon: 'person_search', title: 'Personalized Nutrition Guidance', text: 'Support shaped around your health goals, preferences and everyday routine.' },
   { icon: 'eco', title: 'Practical Healthy Habits', text: 'Clear, realistic nutrition steps that are easier to carry into daily life.' },
-  { icon: 'support_agent', title: 'Ongoing Nutrition Support', text: 'Thoughtful follow-up guidance to help you stay supported as your needs evolve.' },
+  { icon: 'messages_square', title: 'Ongoing Nutrition Support', text: 'Thoughtful follow-up guidance to help you stay supported as your needs evolve.' },
 ]
 
 export default function Testimonial() {
