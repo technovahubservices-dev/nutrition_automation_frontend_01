@@ -1,11 +1,12 @@
 /* Final authenticated-app type and color layer. Loaded after page styles so the
    schedule/table rules cannot reintroduce the older heavy green treatment. */
 :root {
-  --green: #7fae8b;
-  --green-dark: #6b9b7a;
-  --green-hover: #5f8f6e;
-  --mint: #eaf4ec;
-  --canvas: #f7f9f7;
+  --green: #0ead78;
+  --green-dark: #079b6b;
+  --green-hover: #07885f;
+  --green-secondary: #32b982;
+  --mint: #e8f6ef;
+  --canvas: #f4faf6;
   --surface: #ffffff;
   --quiet: #f4f8f3;
   --ink: #303a33;
@@ -27,7 +28,7 @@ button { font-weight: 550; }
 .app-brand strong { font-weight: 600; }
 .app-brand span, .app-breadcrumb, .app-account div > span { color: var(--muted-ink); }
 .app-nav a, .app-sign-out { color: var(--muted-ink); font-weight: 500; }
-.app-nav a.active { color: #5f8f6e; background: var(--mint); font-weight: 600; box-shadow: inset 3px 0 var(--green); }
+.app-nav a.active { color: var(--green-dark); background: var(--mint); font-weight: 600; box-shadow: inset 3px 0 var(--green); }
 .app-menu-button { color: var(--green-dark); }
 
 :where(.numeric, .stat-card strong, .reminder-stat-card strong, .count-badge,
@@ -35,13 +36,13 @@ button { font-weight: 550; }
   .plan-summary strong, .patient-status, .status, time) {
   font-variant-numeric: tabular-nums lining-nums;
 }
-.stat-card strong, .reminder-stat-card strong { color: #5f8f6e; font-weight: 600; letter-spacing: -0.02em; }
-.count-badge { color: #5f8f6e; background: var(--mint); font-weight: 550; }
+.stat-card strong, .reminder-stat-card strong { color: var(--green-dark); font-weight: 600; letter-spacing: -0.018em; }
+.count-badge { color: var(--green-dark); background: var(--mint); font-weight: 550; }
 
 .schedule-table .time-value,
 .dashboard-main .schedule-time,
 .patient-details-main .schedule-time {
-  color: #6b9b7a;
+  color: var(--green-secondary);
   font-size: 0.875rem;
   font-weight: 550;
   letter-spacing: 0.015em;
@@ -56,20 +57,30 @@ button { font-weight: 550; }
 .status-badge,
 .patient-status,
 .plan-status,
-.reminder-status { color: #6b9b7a; background: var(--mint); font-weight: 550; }
+.reminder-status { color: var(--green-dark); background: var(--mint); font-weight: 550; }
 .schedule-table .status-toggle:not(.active), .schedule-table .whatsapp-off { color: var(--muted-ink); background: var(--quiet); }
 .schedule-table th, table th { color: var(--muted-ink); font-weight: 550; letter-spacing: 0.045em; }
 table td { color: var(--muted-ink); font-weight: 400; }
 table td strong { color: var(--ink); font-weight: 550; }
 
-.health-assessment-progress { color: #6b9b7a; font-weight: 550; }
-.health-assessment-step-number { color: #5f8f6e; background: var(--mint); font-weight: 650; }
+.health-assessment-progress { color: var(--green-secondary); font-weight: 550; }
+.health-assessment-step-number { color: var(--green-dark); background: var(--mint); font-weight: 650; }
 .health-assessment-field > label, .health-assessment-choice legend { font-weight: 500; }
 .health-assessment-section > summary { font-weight: 600; }
 
-.stat-icon { color: #6b9b7a; background: var(--mint); }
-.dashboard-schedule-button, .action-view, .view-button, .view-patient-button { color: #6b9b7a; }
-.app-notice { color: #5f8f6e; background: var(--mint); }
+.stat-icon { color: var(--green-dark); background: var(--mint); }
+.dashboard-schedule-button, .action-view, .view-button, .view-patient-button { color: var(--green-dark); }
+.app-notice { color: var(--green-dark); background: var(--mint); }
+
+.dashboard-main .schedule-time,
+.patient-details-main .schedule-time,
+.schedule-table .time-value { font-feature-settings: "tnum" 1, "lnum" 1; }
+.dashboard-main .schedule-info strong,
+.dashboard-main .patient-info strong,
+.schedule-table .patient-cell strong { color: var(--ink); font-weight: 550; }
+.dashboard-main .schedule-info span,
+.dashboard-main .patient-info span,
+.schedule-table .patient-cell > div:last-child span { color: var(--muted-ink); font-weight: 400; }
 
 @media (max-width: 620px) {
   .schedule-table .time-value, .dashboard-main .schedule-time, .patient-details-main .schedule-time { font-size: 0.8125rem; }
