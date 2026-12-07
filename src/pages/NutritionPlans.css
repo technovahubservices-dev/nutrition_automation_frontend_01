@@ -25,3 +25,23 @@
 .plans-table .patient-cell strong, .plans-table .file-name { overflow-wrap: break-word; word-break: normal; }
 .plans-table .plan-actions { flex-wrap: nowrap; white-space: nowrap; }
 .plans-table .status-badge { margin-inline: auto; }
+
+.plans-table-wrapper { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.plans-table { width: 100%; min-width: 960px; table-layout: fixed; }
+.plans-table th, .plans-table td { vertical-align: middle; }
+.plans-table th:nth-child(1), .plans-table td:nth-child(1) { width: 22%; }
+.plans-table th:nth-child(2), .plans-table td:nth-child(2) { width: 25%; }
+.plans-table th:nth-child(3), .plans-table td:nth-child(3) { width: 10%; }
+.plans-table th:nth-child(4), .plans-table td:nth-child(4) { width: 12%; }
+.plans-table th:nth-child(5), .plans-table td:nth-child(5) { width: 13%; }
+.plans-table th:nth-child(6), .plans-table td:nth-child(6) { width: 18%; }
+.plans-table .file-cell { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.plans-table .file-name { min-width: 0; overflow-wrap: anywhere; word-break: normal; line-height: 1.4; }
+.plans-table .patient-cell { min-width: 0; }
+.plans-table .patient-cell strong { overflow-wrap: anywhere; word-break: normal; }
+.plans-table .plan-actions { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; white-space: normal; }
+.plans-table .plan-actions button { white-space: nowrap; }
+@media (max-width: 720px) {
+  .plans-table { min-width: 900px; }
+  .plans-card-header { align-items: flex-start; }
+}

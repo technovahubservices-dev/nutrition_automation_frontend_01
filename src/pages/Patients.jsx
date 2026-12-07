@@ -634,6 +634,8 @@ function Patients() {
                 <HealthAssessmentForm
                   patientName={form.name}
                   value={healthAssessment}
+                  submitLabel="Create Patient"
+                  isSubmitting={savingPatient}
                   onChange={(name, value) => setHealthAssessment((previous) => updateHealthAssessmentAnswer(previous, name, value))}
                 />
               )}
@@ -649,7 +651,7 @@ function Patients() {
                   Cancel
                 </button>
 
-                <button
+                {editingPatient && <button
                   type="submit"
                   className="save-patient-button"
                   disabled={savingPatient}
@@ -657,7 +659,7 @@ function Patients() {
                   {savingPatient ? "Saving..." : editingPatient
                     ? "Save Changes"
                     : "Create Patient"}
-                </button>
+                </button>}
 
               </div>
 

@@ -693,11 +693,12 @@ function PatientDetails() {
                 <HealthAssessmentForm
                   patientName={patient.name}
                   value={assessmentDraft}
+                  submitLabel="Save Questionnaire"
+                  isSubmitting={savingAssessment}
                   onChange={(name, value) => setAssessmentDraft((previous) => updateHealthAssessmentAnswer(previous, name, value))}
                 />
                 <div className="modal-actions">
                   <button type="button" className="cancel-button" onClick={() => setShowAssessmentEditor(false)} disabled={savingAssessment}>Cancel</button>
-                  <button type="submit" className="save-patient-button" disabled={savingAssessment}>{savingAssessment ? "Saving..." : "Save Questionnaire"}</button>
                 </div>
               </form>
             </div>

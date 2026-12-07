@@ -22,21 +22,21 @@ function getAdminProfile() {
 export default function AutomationLayout({ children }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const [openForPath, setOpenForPath] = useState(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const menuButton = useRef(null);
   const sidebar = useRef(null);
-  const menuOpen = openForPath === pathname;
   const section = navigation.find(({ path }) => pathname === path || pathname.startsWith(`${path}/`));
   const { notice, setNotice } = useAutomationFeedback();
   const admin = getAdminProfile();
   const adminName = admin?.name || "Admin";
 
   useEffect(() => {
-    if (menuOpen) {
+    if (mobileOpen) {
       const link = sidebar.current?.querySelector("a.active") ?? sidebar.current?.querySelector("a");
       link?.focus();
     }
-  }, [menuOpen]);
+  }, [mobileOpen]);
 
   function logout() {
     localStorage.removeItem("adminToken");
@@ -45,23 +45,32 @@ export default function AutomationLayout({ children }) {
   }
 
   function closeMenu() {
-    setOpenForPath(null);
+    setMobileOpen(false);
     menuButton.current?.focus();
   }
 
+  function toggleMenu() {
+    if (window.matchMedia("(max-width: 820px)").matches) {
+      setMobileOpen((open) => !open);
+    } else {
+      setSidebarCollapsed((collapsed) => !collapsed);
+    }
+  }
+
   return (
-    <div className="app-shell" onKeyDown={(event) => {
-      if (menuOpen && event.key === "Escape") closeMenu();
+    <div className="app-shell" data-sidebar-collapsed={sidebarCollapsed} onKeyDown={(event) => {
+      if (mobileOpen && event.key === "Escape") closeMenu();
     }}>
       <a className="skip-link" href="#automation-content">Skip to content</a>
-      <aside className="app-sidebar" data-open={menuOpen} id="automation-sidebar" ref={sidebar}>
+      {mobileOpen && <button className="app-sidebar-backdrop" type="button" aria-label="Close navigation" onClick={closeMenu} />}
+      <aside className="app-sidebar" data-open={mobileOpen} data-collapsed={sidebarCollapsed} id="automation-sidebar" ref={sidebar}>
         <div className="app-brand">
           <img src="/nutrition_logo.jpeg" width="44" height="44" alt="" />
           <div><strong>Holistic Healthnook</strong><span>Nutrition Automation</span></div>
         </div>
         <nav className="app-nav" aria-label="Automation">
           {navigation.map(({ path, label, icon }) => (
-            <NavLink key={path} to={path} onClick={() => menuOpen && closeMenu()}>
+            <NavLink key={path} to={path} onClick={() => mobileOpen && closeMenu()}>
               <AppIcon name={icon} />
               <span>{label}</span>
             </NavLink>
@@ -80,12 +89,12 @@ export default function AutomationLayout({ children }) {
               className="app-menu-button"
               type="button"
               ref={menuButton}
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
+              aria-label={mobileOpen ? "Close navigation" : sidebarCollapsed ? "Expand navigation" : "Collapse navigation"}
+              aria-expanded={mobileOpen || !sidebarCollapsed}
               aria-controls="automation-sidebar"
-              onClick={() => setOpenForPath(menuOpen ? null : pathname)}
+              onClick={toggleMenu}
             >
-              <AppIcon name={menuOpen ? "close" : "menu"} />
+              <AppIcon name={mobileOpen ? "close" : "menu"} />
             </button>
             <div className="app-breadcrumb">
               <span>Workspace</span><AppIcon name="chevron" /><strong>{section?.label}</strong>
