@@ -12,3 +12,16 @@
 .file-name { overflow-wrap: anywhere; }
 .patient-unavailable { color: var(--muted-ink); font-size: 0.8125rem; }
 .view-patient-button { color: var(--green-dark); }
+
+.plans-table { min-width: 1080px; table-layout: fixed; }
+.plans-table th:nth-child(1), .plans-table td:nth-child(1) { width: 23%; }
+.plans-table th:nth-child(2), .plans-table td:nth-child(2) { width: 27%; }
+.plans-table th:nth-child(3), .plans-table td:nth-child(3) { width: 10%; }
+.plans-table th:nth-child(4), .plans-table td:nth-child(4) { width: 11%; text-align: center; }
+.plans-table th:nth-child(5), .plans-table td:nth-child(5) { width: 11%; white-space: nowrap; }
+.plans-table th:nth-child(6), .plans-table td:nth-child(6) { width: 18%; }
+.plans-table .patient-cell, .plans-table .file-cell { min-width: 0; }
+.plans-table .patient-cell > div:last-child, .plans-table .file-name { min-width: 0; }
+.plans-table .patient-cell strong, .plans-table .file-name { overflow-wrap: break-word; word-break: normal; }
+.plans-table .plan-actions { flex-wrap: nowrap; white-space: nowrap; }
+.plans-table .status-badge { margin-inline: auto; }

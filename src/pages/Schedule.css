@@ -8,3 +8,21 @@
 .schedule-edit-form { display: grid; gap: 13px; margin: 16px 0; }
 .schedule-edit-checks { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .schedule-edit-checks .edit-checkbox { display: flex; align-items: center; gap: 8px; min-height: 38px; }
+
+.schedule-table { min-width: 1300px; table-layout: fixed; }
+.schedule-table th:nth-child(1), .schedule-table td:nth-child(1) { width: 20%; }
+.schedule-table th:nth-child(2), .schedule-table td:nth-child(2) { width: 9%; white-space: nowrap; }
+.schedule-table th:nth-child(3), .schedule-table td:nth-child(3) { width: 14%; }
+.schedule-table th:nth-child(4), .schedule-table td:nth-child(4) { width: 22%; }
+.schedule-table th:nth-child(5), .schedule-table td:nth-child(5),
+.schedule-table th:nth-child(6), .schedule-table td:nth-child(6) { width: 10%; text-align: center; }
+.schedule-table th:nth-child(7), .schedule-table td:nth-child(7) { width: 15%; }
+.schedule-table .patient-cell, .schedule-table .message-value { min-width: 0; }
+.schedule-table .patient-cell > div:last-child { min-width: 0; }
+.schedule-table .patient-cell strong, .schedule-table .activity-value, .schedule-table .message-value {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.schedule-table .message-value { max-width: none; }
+.schedule-table .schedule-actions { min-width: 0; flex-wrap: nowrap; white-space: nowrap; }
+.schedule-table .whatsapp-on, .schedule-table .whatsapp-off, .schedule-table .status-toggle { margin-inline: auto; }

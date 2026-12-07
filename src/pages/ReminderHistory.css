@@ -12,5 +12,18 @@
 .stat-failed strong { color: var(--berry-ink); }
 .reminder-main .reminder-table { min-width: 700px; }
 .scheduled-time, .triggered-time { color: var(--muted-ink); font-variant-numeric: tabular-nums; }
+.reminder-main .reminder-table { min-width: 1100px; table-layout: fixed; }
+.reminder-table th:nth-child(1), .reminder-table td:nth-child(1) { width: 25%; }
+.reminder-table th:nth-child(2), .reminder-table td:nth-child(2) { width: 32%; }
+.reminder-table th:nth-child(3), .reminder-table td:nth-child(3) { width: 14%; white-space: nowrap; }
+.reminder-table th:nth-child(4), .reminder-table td:nth-child(4) { width: 17%; white-space: nowrap; }
+.reminder-table th:nth-child(5), .reminder-table td:nth-child(5) { width: 12%; text-align: center; }
+.reminder-table .patient-cell, .reminder-table .activity-cell { min-width: 0; }
+.reminder-table .patient-cell > div:last-child { min-width: 0; }
+.reminder-table .patient-cell strong, .reminder-table .activity-cell strong, .reminder-table .activity-cell span {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.reminder-table .reminder-status { margin-inline: auto; }
 @media (max-width: 1100px) { .reminder-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 425px) { .reminder-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

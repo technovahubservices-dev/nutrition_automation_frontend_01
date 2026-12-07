@@ -29,3 +29,18 @@
   .search-box { width: 100%; }
   .patient-modal .form-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the wide desktop proportions intact while allowing the card to scroll on smaller screens. */
+.patients-table { min-width: 1120px; table-layout: fixed; }
+.patients-table th:nth-child(1), .patients-table td:nth-child(1) { width: 25%; }
+.patients-table th:nth-child(2), .patients-table td:nth-child(2),
+.patients-table th:nth-child(3), .patients-table td:nth-child(3) { width: 13%; white-space: nowrap; }
+.patients-table th:nth-child(4), .patients-table td:nth-child(4) { width: 21%; }
+.patients-table th:nth-child(5), .patients-table td:nth-child(5) { width: 10%; text-align: center; }
+.patients-table th:nth-child(6), .patients-table td:nth-child(6) { width: 18%; }
+.patients-table .patient-cell { min-width: 0; }
+.patients-table .patient-cell strong { overflow-wrap: break-word; word-break: normal; }
+.patients-table .patient-cell > div:last-child { min-width: 0; }
+.patients-table td:nth-child(4) { overflow-wrap: break-word; word-break: normal; }
+.patients-table .patient-actions { flex-wrap: nowrap; white-space: nowrap; }
+.patients-table .patient-active, .patients-table .patient-inactive { margin-inline: auto; }
