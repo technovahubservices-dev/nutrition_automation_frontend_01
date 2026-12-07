@@ -10,6 +10,14 @@ import { assessmentSections, createHealthAssessment, serializeHealthAssessment, 
 import { useAutomationFeedback } from "../components/useAutomationFeedback.js";
 import "./PatientDetails.css";
 
+// These UI flags keep the existing photo, questionnaire, and document
+// implementations intact while allowing the sections to be restored later.
+const PATIENT_DETAILS_SECTIONS = {
+  uploadPhoto: false,
+  healthAssessment: false,
+  documents: false,
+};
+
 function TimePicker({ value, onChange }) {
   const parseTime = (rawValue) => {
     const value = String(rawValue || "09:00 AM").trim();
@@ -359,7 +367,7 @@ function PatientDetails() {
 
         <div className="details-header">
           <div className="patient-title-section">
-            <PatientProfilePhoto patientId={patientId} patientName={patient.name} />
+            <PatientProfilePhoto patientId={patientId} patientName={patient.name} compact={!PATIENT_DETAILS_SECTIONS.uploadPhoto} />
 
             <div>
               <h1>{patient.name}</h1>
@@ -428,7 +436,7 @@ function PatientDetails() {
             </div>
           </section>
 
-          <section className="details-card health-assessment-card">
+          {PATIENT_DETAILS_SECTIONS.healthAssessment && <section className="details-card health-assessment-card">
             <div className="health-assessment-heading">
               <div>
                 <div className="card-section-title"><span>HEALTH ASSESSMENT</span></div>
@@ -465,7 +473,7 @@ function PatientDetails() {
                 })}
               </div>
             )}
-          </section>
+          </section>}
 
           {/* NUTRITION PLAN */}
           <section className="details-card">
@@ -538,7 +546,7 @@ function PatientDetails() {
             </button>
           </section>
 
-          <PatientDocuments key={patientId} patientId={patientId} />
+          {PATIENT_DETAILS_SECTIONS.documents && <PatientDocuments key={patientId} patientId={patientId} />}
 
           {/* REMINDER SCHEDULE */}
           <section className="details-card schedule-card">
