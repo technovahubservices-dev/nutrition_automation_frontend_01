@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { getReminderStatusLabel, reminderStatusLabels } from "../reminderStatus";
@@ -8,12 +8,11 @@ import "./ReminderHistory.css";
 function ReminderHistory() {
   const navigate = useNavigate();
 
-  const [patients, setPatients] = useState([]);
   const [reminders, setReminders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadReminderHistory = async () => {
+  const loadReminderHistory = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -23,8 +22,6 @@ function ReminderHistory() {
       const patientList = Array.isArray(patientsResponse.data)
         ? patientsResponse.data
         : patientsResponse.data?.customers || [];
-
-      setPatients(patientList);
 
       const results = await Promise.all(
         patientList.map(async (patient) => {
@@ -63,11 +60,12 @@ function ReminderHistory() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
-    loadReminderHistory();
-  }, []);
+    const timer = window.setTimeout(() => { void loadReminderHistory(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadReminderHistory]);
 
   const sortedReminders = useMemo(() => {
     return [...reminders].sort(

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { deleteNutritionPlan, getPlanPatient } from "../api/nutritionPlans";
@@ -17,11 +17,7 @@ function NutritionPlans() {
   const [deleteError, setDeleteError] = useState("");
   const latestLoad = useRef(0);
 
-  useEffect(() => {
-    loadPlans();
-  }, []);
-
-  const loadPlans = async () => {
+  const loadPlans = useCallback(async () => {
     const requestId = ++latestLoad.current;
     try {
       setLoading(true);
@@ -52,7 +48,12 @@ function NutritionPlans() {
     } finally {
       if (requestId === latestLoad.current) setLoading(false);
     }
-  };
+  }, [navigate]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void loadPlans(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadPlans]);
 
   const formatDate = (date) => {
     if (!date) return "—";

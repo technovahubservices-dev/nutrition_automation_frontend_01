@@ -19,8 +19,8 @@
   --quiet: #f1f3ee;
   --radius: 18px;
   --shadow: 0 4px 18px rgb(31 44 32 / 4%);
-  --font-body: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, sans-serif;
   --rail-width: 246px;
   --page-padding: clamp(16px, 3.1vw, 48px);
   --content-width: 1510px;

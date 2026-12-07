@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import Modal from "../components/Modal";
@@ -10,7 +10,6 @@ function Schedule() {
   const { confirmDelete, setNotice } = useAutomationFeedback();
   const navigate = useNavigate();
 
-  const [patients, setPatients] = useState([]);
   const [schedules, setSchedules] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -26,11 +25,7 @@ function Schedule() {
   });
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    loadSchedules();
-  }, []);
-
-  const loadSchedules = async () => {
+  const loadSchedules = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -40,8 +35,6 @@ function Schedule() {
       const patientList = Array.isArray(patientResponse.data)
         ? patientResponse.data
         : patientResponse.data?.customers || [];
-
-      setPatients(patientList);
 
       const results = await Promise.all(
         patientList.map(async (patient) => {
@@ -80,7 +73,12 @@ function Schedule() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void loadSchedules(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadSchedules]);
 
   const convertTimeToMinutes = (time) => {
     const value = String(time)
@@ -131,10 +129,6 @@ function Schedule() {
       hour12: true,
     });
   };
-  const getRepeatLabel = (repeat) => {
-    return repeat === "once" ? "Once" : "Daily";
-  };
-
   const getStatusLabel = (enabled) => {
     return enabled === false ? "Disabled" : "Active";
   };

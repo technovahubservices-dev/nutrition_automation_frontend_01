@@ -1,26 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+
 body {
   font: 400 0.9375rem/1.55 var(--font-body);
+  font-variant-numeric: proportional-nums;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, p { margin: 0; }
 h1 {
   color: var(--ink);
-  font: 400 clamp(2rem, 3.5vw, 3.15rem)/1.1 var(--font-display);
-  letter-spacing: -0.045em;
+  font: 700 clamp(1.85rem, 3.2vw, 2.8rem)/1.12 var(--font-display);
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
 h2 {
   color: var(--ink);
   font-size: clamp(1.125rem, 1.5vw, 1.3rem);
-  font-weight: 670;
+  font-family: var(--font-display);
+  font-weight: 650;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
-h3 { color: var(--ink); font-size: 1rem; line-height: 1.35; }
+h3 { color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.015em; }
 p, small { color: var(--muted-ink); }
 small { font-size: 0.8125rem; }
-label { color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+label { color: var(--ink); font-size: 0.875rem; font-weight: 500; }
 button, input, select, textarea { font: inherit; }
-button { font-size: 0.875rem; font-weight: 650; }
-th { font-size: 0.8125rem; font-weight: 650; }
+button { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; }
+th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.035em; }
+
+/* Numbers stay aligned as live dashboard values change. */
+:where(.numeric, .stat-card strong, .reminder-stat-card strong, .count-badge,
+  .schedule-time, .time-value, .health-assessment-progress, table td,
+  .plan-summary strong, .patient-status, .status, time) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.stat-card strong,
+.reminder-stat-card strong {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.app-brand strong,
+.app-breadcrumb strong,
+.app-account strong {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.app-nav a,
+.app-sign-out { font-weight: 500; }
+.app-nav a.active { font-weight: 650; }
+
+input, select, textarea { letter-spacing: -0.005em; }
