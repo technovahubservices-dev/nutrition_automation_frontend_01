@@ -109,6 +109,7 @@
   .contact-section{margin-bottom:56px;padding-block:26px}
   .closing-banner{margin-top:38px;margin-bottom:42px;padding:22px 20px}
 }
+.form-feedback.info{background:#e5f2ea;color:#087653}
 .clinic-hero-visual img{object-position:center center}
 @media(max-width:900px){.clinic-hero-visual img{object-position:56% center}}
 @media(max-width:640px){.clinic-hero-visual img{object-position:60% center}}
