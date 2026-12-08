@@ -162,6 +162,14 @@
   .section-heading h2,.clinic-list-heading h2,.why-layout h2{font-size:34px}
 }
 
+@media(max-width:640px){
+  /* Mobile reading order: About copy first, then its supporting image. */
+  .clinic-hero{padding-bottom:56px}
+  .about-section{grid-template-columns:minmax(0,1fr);row-gap:26px;padding-top:52px}
+  .about-copy{order:1}
+  .about-visual{order:2;width:100%;max-width:none}
+}
+
 /* Footer mobile cascade: override the earlier desktop/tablet selector with
    equal-or-greater specificity so columns cannot remain side by side. */
 @media(max-width:640px){
