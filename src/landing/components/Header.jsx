@@ -2,7 +2,7 @@ import Button from './Button.jsx'
 import Icon from './Icon.jsx'
 import { useState } from 'react'
 
-const links = [['About', '#about'], ['Methodology', '#methodology'], ['Reviews', '#reviews'], ['Contact Us', '#contact']]
+const links = [['About', '#about'], ['Methodology', '#methodology'], ['Contact Us', '#contact']]
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
