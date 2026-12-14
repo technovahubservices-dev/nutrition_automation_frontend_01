@@ -59,7 +59,7 @@ button { font-weight: 550; }
 .plan-status,
 .reminder-status { color: var(--green-dark); background: var(--mint); font-weight: 550; }
 .schedule-table .status-toggle:not(.active), .schedule-table .whatsapp-off { color: var(--muted-ink); background: var(--quiet); }
-.schedule-table th, table th { color: var(--muted-ink); font-weight: 550; letter-spacing: 0.045em; }
+.schedule-table th, table th { font-weight: 550; letter-spacing: 0.045em; }
 table td { color: var(--muted-ink); font-weight: 400; }
 table td strong { color: var(--ink); font-weight: 550; }
 

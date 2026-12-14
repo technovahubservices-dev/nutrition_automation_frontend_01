@@ -271,8 +271,8 @@ table { width: 100%; border-spacing: 0; text-align: left; font-size: 0.875rem; }
 table th, table td { padding: 13px 17px; vertical-align: middle; }
 table th {
   white-space: nowrap;
-  background: var(--canvas);
-  color: var(--muted-ink);
+  background: #14A977;
+  color: #fff;
   border-block: 1px solid var(--line);
 }
 table tbody tr + tr td { border-top: 1px solid var(--line); }
