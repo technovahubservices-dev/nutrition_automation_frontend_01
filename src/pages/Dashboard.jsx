@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/api";
 import { getReminderStatusLabel, isSuccessfulReminder } from "../reminderStatus";
+import { sortByCreatedAtDesc } from "../utils/sortByCreatedAt";
 import AppIcon from "../components/AppIcon";
 import "./Dashboard.css";
 
@@ -181,6 +182,11 @@ function Dashboard() {
       reminder.status === "failed"
   ).length;
 
+  const sortedPatients = useMemo(
+    () => sortByCreatedAtDesc(patients),
+    [patients]
+  );
+
   /*
    * Today's schedule:
    * Only enabled schedules belonging to active
@@ -209,46 +215,7 @@ function Dashboard() {
   );
 
   const sortedSchedules = useMemo(() => {
-    const convert = (time) => {
-      const match = String(time)
-        .trim()
-        .toUpperCase()
-        .match(
-          /^(\d{1,2}):?(\d{2})?\s*(AM|PM)$/
-        );
-
-      if (!match) {
-        return Number.MAX_SAFE_INTEGER;
-      }
-
-      let hour = Number(match[1]);
-      const minute = Number(
-        match[2] || 0
-      );
-      const period = match[3];
-
-      if (
-        period === "AM" &&
-        hour === 12
-      ) {
-        hour = 0;
-      }
-
-      if (
-        period === "PM" &&
-        hour !== 12
-      ) {
-        hour += 12;
-      }
-
-      return hour * 60 + minute;
-    };
-
-    return [...todaysSchedules].sort(
-      (a, b) =>
-        convert(a.time) -
-        convert(b.time)
-    );
+    return sortByCreatedAtDesc(todaysSchedules);
   }, [todaysSchedules]);
 
   if (loading) {
@@ -497,7 +464,7 @@ function Dashboard() {
 
               <div className="patient-list">
 
-                {patients
+                {sortedPatients
                   .slice(0, 6)
                   .map((patient) => (
 
