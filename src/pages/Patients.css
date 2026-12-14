@@ -38,6 +38,7 @@
 .patients-table col:nth-child(5) { width: 10%; }
 .patients-table col:nth-child(6) { width: 18%; }
 .patients-table th, .patients-table td { box-sizing: border-box; }
+.patients-table th:nth-child(1), .patients-table th:nth-child(6) { text-align: center; }
 .patients-table th:nth-child(2), .patients-table td:nth-child(2),
 .patients-table th:nth-child(3), .patients-table td:nth-child(3) { white-space: nowrap; }
 .patients-table th:nth-child(5), .patients-table td:nth-child(5) { text-align: center; }
