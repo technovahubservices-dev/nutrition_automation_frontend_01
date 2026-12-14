@@ -13,9 +13,9 @@ import "./PatientDetails.css";
 // These UI flags keep the existing photo, questionnaire, and document
 // implementations intact while allowing the sections to be restored later.
 const PATIENT_DETAILS_SECTIONS = {
-  uploadPhoto: false,
-  healthAssessment: false,
-  documents: false,
+  uploadPhoto: true,
+  healthAssessment: true,
+  documents: true,
 };
 
 function TimePicker({ value, onChange }) {
