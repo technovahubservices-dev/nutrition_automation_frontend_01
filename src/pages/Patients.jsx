@@ -347,6 +347,15 @@ function Patients() {
 
               <table className="patients-table">
 
+                <colgroup>
+                  <col className="patients-column-patient" />
+                  <col className="patients-column-phone" />
+                  <col className="patients-column-whatsapp" />
+                  <col className="patients-column-email" />
+                  <col className="patients-column-status" />
+                  <col className="patients-column-actions" />
+                </colgroup>
+
                 <thead>
                   <tr>
                     <th>Patient</th>
