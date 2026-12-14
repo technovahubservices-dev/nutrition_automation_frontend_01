@@ -1,5 +1,3 @@
-.schedule-table { min-width: 840px; }
-.schedule-table .schedule-actions { min-width: 166px; }
 .time-value { color: var(--green-dark); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .message-value { display: block; min-width: 115px; max-width: 280px; overflow-wrap: anywhere; color: var(--muted-ink); }
 .action-view { color: var(--green-dark); }
@@ -9,13 +7,14 @@
 .schedule-edit-checks { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .schedule-edit-checks .edit-checkbox { display: flex; align-items: center; gap: 8px; min-height: 38px; }
 
-.schedule-table { min-width: 1300px; table-layout: fixed; }
-.schedule-table th:nth-child(1), .schedule-table td:nth-child(1) { width: 20%; }
+.schedule-table { min-width: 1180px; table-layout: fixed; }
+.schedule-table th, .schedule-table td { vertical-align: middle; }
+.schedule-table th:nth-child(1), .schedule-table td:nth-child(1) { width: 18%; }
 .schedule-table th:nth-child(2), .schedule-table td:nth-child(2) { width: 9%; white-space: nowrap; }
-.schedule-table th:nth-child(3), .schedule-table td:nth-child(3) { width: 14%; }
-.schedule-table th:nth-child(4), .schedule-table td:nth-child(4) { width: 22%; }
+.schedule-table th:nth-child(3), .schedule-table td:nth-child(3) { width: 13%; }
+.schedule-table th:nth-child(4), .schedule-table td:nth-child(4) { width: 27%; }
 .schedule-table th:nth-child(5), .schedule-table td:nth-child(5),
-.schedule-table th:nth-child(6), .schedule-table td:nth-child(6) { width: 10%; text-align: center; }
+.schedule-table th:nth-child(6), .schedule-table td:nth-child(6) { width: 9%; text-align: center; }
 .schedule-table th:nth-child(7), .schedule-table td:nth-child(7) { width: 15%; }
 .schedule-table .patient-cell, .schedule-table .message-value { min-width: 0; }
 .schedule-table .patient-cell > div:last-child { min-width: 0; }
@@ -23,6 +22,12 @@
   overflow-wrap: break-word;
   word-break: normal;
 }
-.schedule-table .message-value { max-width: none; }
+.schedule-table .message-value {
+  max-width: none;
+  line-height: 1.45;
+  text-align: left;
+  text-align-last: left;
+  text-justify: auto;
+}
 .schedule-table .schedule-actions { min-width: 0; flex-wrap: nowrap; white-space: nowrap; }
 .schedule-table .whatsapp-on, .schedule-table .whatsapp-off, .schedule-table .status-toggle { margin-inline: auto; }

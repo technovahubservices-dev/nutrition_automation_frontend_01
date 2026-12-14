@@ -63,6 +63,40 @@ button { font-weight: 550; }
 table td { color: var(--muted-ink); font-weight: 400; }
 table td strong { color: var(--ink); font-weight: 550; }
 
+/* Paragraph-style copy keeps descriptive edges aligned without affecting
+   headings, controls, labels, timestamps, badges, or table headers. */
+:where(
+  .header-description,
+  .page-description,
+  .preview-description,
+  .upload-description,
+  .upload-info p,
+  .nutrition-upload-page .upload-drop-zone > p,
+  .preview-footer p,
+  .preview-error-card p,
+  .documents-description,
+  .documents-empty p,
+  .nutrition-plans-main .page-header > div > p,
+  .nutrition-plans-main .empty-plans > p,
+  .dashboard-main .panel-header p,
+  .dashboard-main .empty-state p,
+  .schedule-main .page-header > div > p,
+  .schedule-main .empty-schedule > p,
+  .reminder-header > div > p,
+  .empty-reminder > p,
+  .login-intro > p:not(.login-intro-name),
+  .login-header > p,
+  .login-footer,
+  .health-assessment-intro > p:last-child,
+  .patient-details-main .schedule-content p,
+  .dashboard-main .schedule-info > span,
+  .reminder-table .activity-cell > span
+) {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+}
+
 .health-assessment-progress { color: var(--green-secondary); font-weight: 550; }
 .health-assessment-step-number { color: var(--green-dark); background: var(--mint); font-weight: 650; }
 .health-assessment-field > label, .health-assessment-choice legend { font-weight: 500; }
