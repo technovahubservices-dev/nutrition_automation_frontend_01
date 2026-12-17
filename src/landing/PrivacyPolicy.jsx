@@ -72,105 +72,64 @@ export default function PrivacyPolicy() {
     <main className="privacy-main">
       <div className="section-wrap">
         <header className="privacy-hero">
-          <p className="eyebrow">Legal information</p>
-          <h1 id="privacy-policy-title">Privacy Policy</h1>
-          <p className="privacy-lede">How Holistic Healthnook handles information used through its website and Nutrition Automation application.</p>
-          <p className="privacy-updated">Last updated: December 17, 2026</p>
+          <h1 id="privacy-policy-title">Privacy Policy &ndash; Holistic Healthnook</h1>
+          <p className="privacy-updated"><strong>Last Updated: December 17, 2026</strong></p>
         </header>
 
         <div className="privacy-layout">
           <aside className="privacy-contents" aria-label="Privacy Policy contents">
             <span>On this page</span>
-            <a href="#scope">Scope</a>
-            <a href="#information-collected">Information collected</a>
-            <a href="#google-drive">Google Drive</a>
-            <a href="#retention">Retention and deletion</a>
-            <a href="#your-choices">Your choices</a>
+            <a href="#information-collected">Information We Collect</a>
+            <a href="#use">How We Use Information</a>
+            <a href="#google-drive">Google Drive Integration</a>
+            <a href="#data-security">Data Security</a>
+            <a href="#sharing">Information Sharing</a>
+            <a href="#retention">Data Retention and Deletion</a>
+            <a href="#cookies">Cookies</a>
+            <a href="#updates">Policy Updates</a>
             <a href="#contact">Contact</a>
           </aside>
 
           <article className="privacy-article">
-            <PolicySection id="introduction" title="1. Introduction">
-              <p>Holistic Healthnook is a patient-centred wellness clinic providing functional nutrition and lifestyle-based care. This Privacy Policy explains how information is handled when you visit the public website, submit a consultation enquiry, or use the private Nutrition Automation application.</p>
-              <p>The clinic address shown on the website is No. 88, S.V. Patel Road, Puducherry &ndash; 605001.</p>
+            <p className="privacy-policy-intro">Holistic Healthnook respects your privacy and is committed to protecting the personal information collected through our website and application.</p>
+
+            <PolicySection id="information-collected" title="1. Information We Collect">
+              <p>We may collect basic personal information, including names, contact details, account information, and information submitted while using our services.</p>
             </PolicySection>
 
-            <PolicySection id="scope" title="2. Scope and roles">
-              <p>This policy applies to information submitted through the website and to information that authorised clinic personnel enter or manage in the authenticated application. The application is intended for authorised clinic administration, not for unrestricted public access.</p>
-              <p>Links to other websites or services, including Google services, are governed by those providers&rsquo; own privacy practices.</p>
+            <PolicySection id="use" title="2. How We Use Information">
+              <p>We use collected information to provide our services, manage patient records, maintain application functionality, and improve our services.</p>
             </PolicySection>
 
-            <PolicySection id="information-collected" title="3. Information we collect">
-              <p>Depending on how you use the service, the application may handle the following categories of information:</p>
-              <ul>
-                <li><strong>Enquiry information:</strong> name, phone or WhatsApp number, email address, consultation type, preferred date, and the message submitted with a consultation enquiry.</li>
-                <li><strong>Patient information:</strong> name, contact details, account or administration details, and information entered by authorised personnel for patient care and administration.</li>
-                <li><strong>Health and nutrition information:</strong> health-assessment answers, lifestyle information, nutrition details, medical-history information, and other information provided for care planning.</li>
-                <li><strong>Patient files:</strong> medical reports and other documents, including PDF or spreadsheet files where provided, and patient profile photographs uploaded by authorised personnel.</li>
-                <li><strong>Application and account information:</strong> administrator login information, authentication/session data, and records needed to operate and secure the application.</li>
-                <li><strong>Technical information:</strong> information generated while requests are handled, such as browser, device, network, and error information that may be available through the application or its hosting services.</li>
-                <li><strong>Connected Google account information:</strong> the identity information returned for the Google account authorised to connect the clinic&rsquo;s Drive, together with the OAuth information needed to maintain that connection.</li>
-              </ul>
-              <p>Only authorised personnel should enter or access sensitive patient information in the application.</p>
+            <PolicySection id="google-drive" title="3. Google Drive Integration">
+              <p>Our application uses Google OAuth and Google Drive API to allow authorised administrators to store and manage patient documents and profile photographs.</p>
+              <p>We request limited access through the Google Drive <code>drive.file</code> permission. Google account information and access tokens are used only to provide the authorised integration.</p>
+              <p>We do not sell Google user data or use it for advertising.</p>
             </PolicySection>
 
-            <PolicySection id="use" title="4. How information is used">
-              <p>Information is used to:</p>
-              <ul>
-                <li>respond to consultation enquiries and communicate about requested services;</li>
-                <li>administer patient records, assessments, nutrition plans, reminders, schedules, documents, and profile photographs;</li>
-                <li>operate, maintain, troubleshoot, and secure the website and application;</li>
-                <li>manage the connected Google Drive storage requested by an authorised administrator;</li>
-                <li>prevent misuse, investigate incidents, and meet applicable legal or recordkeeping obligations; and</li>
-                <li>improve the reliability and usability of the service.</li>
-              </ul>
-              <p>Patient information and Google user data are not used for advertising or sold to third parties.</p>
+            <PolicySection id="data-security" title="4. Data Security">
+              <p>We take reasonable technical and organisational measures to protect information against unauthorised access, disclosure, alteration, or misuse.</p>
             </PolicySection>
 
-            <PolicySection id="google-drive" title="5. Google OAuth and Drive storage">
-              <p>An authorised administrator may connect a central business Google account to store and retrieve private patient documents and profile photographs. The integration requests the Google Drive <code>drive.file</code> scope.</p>
-              <p>That scope is limited to files created by the application and files that the Google user explicitly opens or selects with the application. The integration is not intended to provide unrestricted access to the connected account&rsquo;s entire Drive.</p>
-              <p>Patient files may be stored in the connected Google Drive. OAuth access and refresh information is used only to maintain the authorised connection, and persistent refresh tokens are encrypted before they are stored by the application. An authorised administrator can disconnect the integration from the application.</p>
-              <p>Google user data is not sold or used for advertising. It is shared only as needed to provide the requested Drive integration, with service providers operating the application, or when required for security, legal, or compliance reasons.</p>
+            <PolicySection id="sharing" title="5. Information Sharing">
+              <p>We do not sell or rent personal information. Information may be processed by service providers when necessary to operate our services or comply with legal obligations.</p>
             </PolicySection>
 
-            <PolicySection id="confidentiality" title="6. Confidentiality and access controls">
-              <p>Access to the private application is restricted through administrator authentication and role-based access controls. Patient information should be accessed only by personnel who need it for authorised clinic work.</p>
-              <p>Credentials and access links should not be shared. If you believe an account or patient record has been accessed improperly, use the contact method below as soon as possible.</p>
+            <PolicySection id="retention" title="6. Data Retention and Deletion">
+              <p>We retain information only as long as necessary to provide our services and meet applicable requirements. Requests for access, correction, or deletion are handled subject to applicable laws and operational requirements.</p>
             </PolicySection>
 
-            <PolicySection id="storage-security" title="7. Storage and security">
-              <p>Application records and file metadata are stored using the application&rsquo;s configured database and storage services. When Google Drive is connected, the application stores the relevant patient files in that connected Drive and keeps the information needed to retrieve them.</p>
-              <p>The application uses access controls and encrypted storage for persistent Google OAuth refresh tokens. No method of transmission or storage can be guaranteed to be completely secure, so please use the application only through trusted devices and protect administrator credentials.</p>
+            <PolicySection id="cookies" title="7. Cookies">
+              <p>Our website and application may use cookies or similar technologies to support authentication, session management, and application functionality.</p>
             </PolicySection>
 
-            <PolicySection id="retention" title="8. Retention and deletion">
-              <p>Information is retained for as long as it is needed for patient care, administration, security, legal obligations, or the operation of the service. The appropriate retention period may depend on the type of record and the circumstances in which it was collected.</p>
-              <p>Authorised administrators may delete patient records and associated documents through the application where those controls are available. A database record and a file stored in Google Drive are separate storage objects; deleting one does not by itself prove that the other has been deleted. The application attempts coordinated cleanup, but deletion should be verified when a record is removed.</p>
-              <p>Requests to access, correct, or delete information are handled subject to identity verification, applicable law, and legitimate recordkeeping or security needs.</p>
+            <PolicySection id="updates" title="8. Policy Updates">
+              <p>We may update this Privacy Policy when our services or privacy practices change. Updates will be published on this page.</p>
             </PolicySection>
 
-            <PolicySection id="cookies" title="9. Cookies and session technologies">
-              <p>The authenticated frontend uses browser local storage for administrator session state. The current frontend does not present a marketing-cookie or analytics-cookie system. Hosting providers, linked services, or external websites may use their own technical mechanisms and policies.</p>
-            </PolicySection>
-
-            <PolicySection id="your-choices" title="10. Your choices and requests">
-              <p>You may ask Holistic Healthnook to provide access to, correct, or delete personal information that it controls, subject to identity verification and applicable legal or operational requirements. You may also withdraw a connected Google Drive authorisation by disconnecting the integration through the authenticated application.</p>
-              <p>To make a privacy request, contact the clinic using the details in Section 13. Please do not include unnecessary health information in an initial request.</p>
-            </PolicySection>
-
-            <PolicySection id="children" title="11. Children&rsquo;s privacy">
-              <p>The public website and administration application are not designed as child-directed services. We do not knowingly request personal information directly from children through the public website. If a parent or guardian believes that information about a child was submitted through the service, please contact the clinic so the request can be reviewed.</p>
-            </PolicySection>
-
-            <PolicySection id="changes" title="12. Changes to this policy">
-              <p>This policy may be updated when the service, storage arrangements, or privacy practices change. The updated version will be posted at this URL with a revised “Last updated” date. Continued use of the service after an update means the updated policy will apply to future use.</p>
-            </PolicySection>
-
-            <PolicySection id="contact" title="13. Contact us">
-              <p>For privacy questions or requests, contact Holistic Healthnook at the clinic address above or at:</p>
-              <p className="privacy-placeholder"><strong>[REPLACE WITH VERIFIED PRIVACY CONTACT EMAIL BEFORE PUBLISHING]</strong></p>
-              <p className="privacy-admin-note">The email above is a publishing placeholder because no verified privacy contact email was present in the existing frontend. An administrator should replace it before treating this page as the final privacy contact channel.</p>
+            <PolicySection id="contact" title="9. Contact">
+              <p>For privacy-related questions or requests, users may contact Holistic Healthnook through its official communication channels.</p>
+              <p><strong>Holistic Healthnook</strong></p>
             </PolicySection>
           </article>
         </div>
