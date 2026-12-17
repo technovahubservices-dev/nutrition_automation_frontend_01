@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './App.css'
 import PrivacyPolicy from './PrivacyPolicy.jsx'
 
 const fonts = document.createElement('link')

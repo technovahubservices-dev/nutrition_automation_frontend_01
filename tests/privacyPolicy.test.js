@@ -11,11 +11,21 @@ test("privacy policy has a public entrypoint and canonical metadata contract", (
 
   assert.match(entrypoint, /privacy-policy/);
   assert.match(entrypoint, /privacyMain\.jsx/);
+  assert.match(read("src/landing/privacyMain.jsx"), /import ['"]\.\/App\.css['"]/);
   assert.match(page, /Privacy Policy \| Holistic Healthnook/);
   assert.match(page, /https:\/\/www\.holistichealthnook\.in\/privacy-policy/);
   assert.match(page, /drive\.file/);
-  assert.match(page, /1\. Information We Collect/);
-  assert.match(page, /9\. Contact/);
+  [
+    "1. Information We Collect",
+    "2. How We Use Information",
+    "3. Google Drive Integration",
+    "4. Data Security",
+    "5. Information Sharing",
+    "6. Data Retention and Deletion",
+    "7. Cookies",
+    "8. Policy Updates",
+    "9. Contact",
+  ].forEach((title) => assert.match(page, new RegExp(title.replaceAll(".", "\\."))));
   assert.doesNotMatch(page, /REPLACE WITH VERIFIED PRIVACY CONTACT EMAIL/);
   assert.equal(vercel.rewrites.at(-1).destination, "/index.html");
 });
