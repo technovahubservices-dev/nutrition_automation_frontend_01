@@ -114,9 +114,24 @@ a { color: var(--green-dark); text-underline-offset: 0.2em; }
   box-shadow: inset 3px 0 var(--green);
 }
 .app-sidebar-footer {
+  display: grid;
+  gap: 4px;
   margin-top: auto;
   padding-top: 16px;
 }
+.app-connect {
+  width: 100%;
+  padding: 4px 12px 7px;
+  border: 0;
+  color: var(--muted-ink);
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.app-connect:hover { color: var(--ink); text-decoration: underline; }
 .app-sign-out { width: 100%; justify-content: flex-start; }
 
 .app-workspace { min-width: 0; }
