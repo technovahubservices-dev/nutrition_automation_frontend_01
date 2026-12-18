@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import AppIcon from "./AppIcon";
 import { useAutomationFeedback } from "./useAutomationFeedback.js";
-import api from "../api/api";
 
 const navigation = [
   { path: "/dashboard", label: "Dashboard", icon: "dashboard" },
@@ -31,29 +30,6 @@ export default function AutomationLayout({ children }) {
   const { notice, setNotice } = useAutomationFeedback();
   const admin = getAdminProfile();
   const adminName = admin?.name || "Admin";
-  const [isActiveAdmin, setIsActiveAdmin] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    if (admin?.role !== "admin") {
-      return undefined;
-    }
-
-    api.get("/auth/me")
-      .then(({ data }) => {
-        if (!cancelled) {
-          setIsActiveAdmin(data?.admin?.role === "admin" && data.admin.active === true);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setIsActiveAdmin(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [admin?.role]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -66,17 +42,6 @@ export default function AutomationLayout({ children }) {
     localStorage.removeItem("adminToken");
     localStorage.removeItem("admin");
     navigate("/login");
-  }
-
-  async function connectGoogleDrive() {
-    try {
-      const { data } = await api.get("/google-drive/authorize");
-      if (typeof data?.authorizationUrl === "string" && data.authorizationUrl) {
-        window.location.assign(data.authorizationUrl);
-      }
-    } catch {
-      // Keep OAuth and credential details out of the client UI.
-    }
   }
 
   function closeMenu() {
@@ -112,11 +77,6 @@ export default function AutomationLayout({ children }) {
           ))}
         </nav>
         <div className="app-sidebar-footer">
-          {admin?.role === "admin" && isActiveAdmin && (
-            <button className="app-connect" type="button" onClick={connectGoogleDrive}>
-              Connect
-            </button>
-          )}
           <button className="app-sign-out" type="button" onClick={logout}>
             <AppIcon name="logout" /> Logout
           </button>

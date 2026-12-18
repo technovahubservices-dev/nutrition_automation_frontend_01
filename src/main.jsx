@@ -5,6 +5,8 @@ if (pathname === "/") {
   import("./landing/main.jsx");
 } else if (/^\/privacy-policy\/?$/i.test(pathname)) {
   import("./landing/privacyMain.jsx");
+} else if (/^\/connect\/?$/i.test(pathname)) {
+  import("./connectMain.jsx");
 } else if (/^\/automation(?:\/|$)/i.test(pathname)) {
   import("./automation.jsx");
 } else {
